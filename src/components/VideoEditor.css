@@ -1,0 +1,77 @@
+.photo-editor.video-editor {
+    max-width: 850px;
+}
+
+.video-editor .upload-area {
+    cursor: default;
+}
+
+.video-editor .video-trim-workspace .canvas-container {
+    min-height: 0;
+    background: #111827;
+}
+
+.video-trim-workspace video {
+    display: block;
+    width: 100%;
+    max-height: 460px;
+}
+
+.video-trim-file {
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+    color: #4b5563;
+}
+
+.video-trim-points {
+    display: grid;
+    gap: 12px;
+}
+
+.video-trim-point {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(85px, 110px);
+    align-items: end;
+    gap: 16px;
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #f9fafb;
+}
+
+.video-trim-point label {
+    display: grid;
+    gap: 6px;
+    font-size: 0.875rem;
+}
+
+.video-trim-point input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.video-trim-point input[type="range"],
+.video-trim-progress progress {
+    accent-color: #4b5563;
+}
+
+.video-trim-point input[type="number"] {
+    padding: 6px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+.video-trim-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.video-trim-actions button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.video-trim-progress progress {
+    width: 100%;
+}
