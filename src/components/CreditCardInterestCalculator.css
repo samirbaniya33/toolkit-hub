@@ -1,0 +1,220 @@
+.credit-card-interest-calculator {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.credit-card-interest-calculator .calculator-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.credit-card-interest-calculator .calculator-header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.credit-card-interest-calculator .calculator-description {
+  font-size: 16px;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.credit-card-interest-calculator .calculator-body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.credit-card-interest-calculator .calculator-inputs {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .credit-card-interest-calculator .calculator-inputs {
+    padding: 30px 20px;
+  }
+}
+
+.credit-card-interest-calculator .input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.credit-card-interest-calculator .input-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #5a6c7d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.credit-card-interest-calculator .input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 2px;
+  transition: all 0.2s ease;
+}
+
+.credit-card-interest-calculator .input-wrapper:focus-within {
+  border-color: #9ca3af;
+  background: #ffffff;
+}
+
+.credit-card-interest-calculator .input-prefix {
+  padding: 0 14px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.credit-card-interest-calculator .calculator-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+  background: transparent;
+}
+
+.credit-card-interest-calculator .calculator-input::-webkit-inner-spin-button,
+.credit-card-interest-calculator .calculator-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.credit-card-interest-calculator .calculator-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.credit-card-interest-calculator .input-suffix {
+  padding: 0 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.credit-card-interest-calculator .calculator-results {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.credit-card-interest-calculator .results-top-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.credit-card-interest-calculator .result-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s ease;
+}
+
+.credit-card-interest-calculator .result-card:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.credit-card-interest-calculator .result-card.primary {
+  background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+  border: none;
+  padding: 28px 32px;
+}
+
+.credit-card-interest-calculator .result-card.primary:hover {
+  box-shadow: 0 8px 24px rgba(55, 65, 81, 0.25);
+}
+
+.credit-card-interest-calculator .credit-interest-hero-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.credit-card-interest-calculator .result-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+
+.credit-card-interest-calculator .result-card.primary .result-label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.credit-card-interest-calculator .result-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.credit-card-interest-calculator .primary-value {
+  font-size: 42px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.credit-card-interest-calculator .result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.credit-card-interest-calculator .compact-stats-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.credit-card-interest-calculator .compact-stats-grid .result-card {
+  text-align: center;
+  padding: 18px 16px;
+}
+
+.credit-card-interest-calculator .error-card {
+  background: #fff5f5;
+  border: 1px solid #f5c2c7;
+  color: #b42318;
+  padding: 16px 20px;
+}
+
+@media (max-width: 768px) {
+  .credit-card-interest-calculator .results-top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .credit-card-interest-calculator .compact-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .credit-card-interest-calculator .primary-value {
+    font-size: 32px;
+  }
+
+  .credit-card-interest-calculator .result-value {
+    font-size: 22px;
+  }
+}

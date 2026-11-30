@@ -1,0 +1,518 @@
+/* Mortgage Affordability Calculator - Brown/Earth Theme */
+.mortgage-affordability-calculator {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.calculator-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.calculator-header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.calculator-description {
+  font-size: 16px;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.calculator-body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.calculator-inputs {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 2px;
+  transition: all 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: #9ca3af;
+  background: #ffffff;
+}
+
+.input-prefix {
+  padding: 0 14px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.calculator-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+  background: transparent;
+}
+
+.calculator-input::placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.calculator-input::-webkit-inner-spin-button,
+.calculator-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.calculator-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.input-suffix {
+  padding: 0 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.input-hint {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+.calculator-results {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.result-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px 24px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.result-card:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.result-card.primary {
+  background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+  border: none;
+  padding: 32px;
+}
+
+.result-card.primary:hover {
+  box-shadow: 0 8px 24px rgba(55, 65, 81, 0.2);
+}
+
+.result-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+
+.result-card.primary .result-label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.result-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.primary-value {
+  font-size: 42px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.down-value {
+  color: #b45309;
+}
+
+.emi-value {
+  color: #6b7280;
+}
+
+.affordability-badge {
+  margin-top: 12px;
+  padding: 8px 18px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.result-meta {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-top: 8px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.breakdown-section {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.breakdown-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 16px;
+}
+
+.payment-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.payment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.payment-item.total {
+  background: #f3f4f6;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.payment-label {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.payment-value {
+  font-size: 15px;
+  color: #111827;
+  font-weight: 600;
+}
+
+.dti-analysis {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dti-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dti-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dti-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.dti-percentage {
+  font-size: 16px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.dti-bar {
+  width: 100%;
+  height: 28px;
+  background: #f3f4f6;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.dti-fill {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  color: white;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.dti-fill.front-end {
+  background: linear-gradient(90deg, #4b5563 0%, #6b7280 100%);
+}
+
+.dti-fill.back-end {
+  background: linear-gradient(90deg, #9ca3af 0%, #d1d5db 100%);
+  color: #374151;
+}
+
+.dti-desc {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.formula-section {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.formula-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 16px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.summary-label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.summary-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.formula-description {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.formula-description ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.formula-description li {
+  padding: 6px 0;
+  padding-left: 20px;
+  position: relative;
+}
+
+.formula-description li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #6b7280;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.formula-note {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+.error-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px;
+  background: linear-gradient(135deg, #fee 0%, #fdd 100%);
+  border: 2px solid #ffcccc;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.error-icon {
+  font-size: 48px;
+}
+
+.error-message {
+  font-size: 18px;
+  font-weight: 600;
+  color: #c0392b;
+}
+
+.error-suggestion {
+  font-size: 14px;
+  color: #7f8c8d;
+  max-width: 400px;
+}
+
+.quick-examples {
+  margin-top: 24px;
+  padding: 24px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.examples-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 6px 0;
+  text-align: center;
+}
+
+.examples-subtitle {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0 0 16px 0;
+  text-align: center;
+}
+
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.example-button {
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.example-button:hover {
+  background: #374151;
+  color: #ffffff;
+  border-color: #374151;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(55, 65, 81, 0.15);
+}
+
+.example-button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .mortgage-affordability-calculator {
+    padding: 10px;
+  }
+
+  .calculator-inputs {
+    padding: 24px 20px;
+  }
+
+  .calculator-header h2 {
+    font-size: 24px;
+  }
+
+  .primary-value {
+    font-size: 32px;
+  }
+
+  .result-value {
+    font-size: 22px;
+  }
+
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .examples-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dti-analysis {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .examples-grid {
+    grid-template-columns: 1fr;
+  }
+}

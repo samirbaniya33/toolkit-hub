@@ -1,0 +1,190 @@
+.salary-takehome-calculator {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.salary-takehome-calculator .calculator-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.salary-takehome-calculator .calculator-header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.salary-takehome-calculator .calculator-description {
+  font-size: 16px;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.salary-takehome-calculator .calculator-body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.salary-takehome-calculator .calculator-inputs {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  border-radius: 16px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.salary-takehome-calculator .input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.salary-takehome-calculator .input-hint {
+  font-size: 12px;
+  color: #7f8c8d;
+  line-height: 1.4;
+}
+
+.salary-takehome-calculator .toggle-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.salary-takehome-calculator .toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e0e6ed;
+  font-weight: 600;
+  color: #2c3e50;
+  cursor: pointer;
+}
+
+.salary-takehome-calculator .toggle-pill input {
+  accent-color: #4CAF50;
+}
+
+.salary-takehome-calculator .toggle-hint {
+  font-size: 12px;
+  color: #7f8c8d;
+}
+
+.salary-takehome-calculator .input-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5a6c7d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.salary-takehome-calculator .input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  padding: 4px;
+  transition: all 0.3s ease;
+}
+
+.salary-takehome-calculator .input-wrapper:focus-within {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+}
+
+.salary-takehome-calculator .input-prefix {
+  padding: 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #7f8c8d;
+}
+
+.salary-takehome-calculator .calculator-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  background: transparent;
+}
+
+.salary-takehome-calculator .calculator-input::-webkit-inner-spin-button,
+.salary-takehome-calculator .calculator-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.salary-takehome-calculator .calculator-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.salary-takehome-calculator .input-suffix {
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #7f8c8d;
+}
+
+.salary-takehome-calculator .calculator-results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.salary-takehome-calculator .result-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eef2f5;
+}
+
+.salary-takehome-calculator .result-card.primary {
+  /* background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%); */
+  /* color: white; */
+  border: none;
+}
+
+.salary-takehome-calculator .result-label {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+}
+
+.salary-takehome-calculator .result-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-top: 6px;
+}
+
+.salary-takehome-calculator .primary-value {
+  font-size: 30px;
+  /* color: white; */
+}
+
+.salary-takehome-calculator .result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .salary-takehome-calculator .calculator-inputs {
+    padding: 24px 18px;
+  }
+}

@@ -1,0 +1,268 @@
+.loan-comparison-calculator {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.loan-comparison-calculator .calculator-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.loan-comparison-calculator .calculator-header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.loan-comparison-calculator .calculator-description {
+  font-size: 16px;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.loan-comparison-calculator .calculator-body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.loan-comparison-calculator .calculator-inputs {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.tenure-toggle {
+  display: inline-flex;
+  background: #e8ecf1;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+.toggle-btn {
+  border: none;
+  background: transparent;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #7f8c8d;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn.active {
+  background: white;
+  color: #2c3e50;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.loan-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.loan-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.loan-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #4b5563;
+  margin-bottom: 12px;
+}
+
+.loan-comparison-calculator .input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.loan-comparison-calculator .input-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5a6c7d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.loan-comparison-calculator .input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  padding: 4px;
+  transition: all 0.3s ease;
+}
+
+.loan-comparison-calculator .input-wrapper:focus-within {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+}
+
+.loan-comparison-calculator .input-prefix {
+  padding: 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #7f8c8d;
+}
+
+.loan-comparison-calculator .calculator-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  background: transparent;
+}
+
+.loan-comparison-calculator .calculator-input::-webkit-inner-spin-button,
+.loan-comparison-calculator .calculator-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.loan-comparison-calculator .calculator-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.loan-comparison-calculator .input-suffix {
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #7f8c8d;
+}
+
+.loan-comparison-calculator .calculator-results {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.loan-comparison-calculator .results-top-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(360px, 1.4fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.loan-comparison-calculator .result-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eef2f5;
+}
+
+.loan-comparison-calculator .result-card.primary {
+  /* background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%); */
+  /* color: white; */
+  border: none;
+}
+
+.loan-comparison-calculator .comparison-hero-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.loan-comparison-calculator .result-label {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+}
+
+.loan-comparison-calculator .result-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-top: 6px;
+}
+
+.loan-comparison-calculator .primary-value {
+  font-size: 30px;
+  /* color: white; */
+}
+
+.loan-comparison-calculator .result-subvalue {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #7f8c8d;
+}
+
+.refinance-panel {
+  background: #fbfcfd;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.refinance-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #4b5563;
+  margin-bottom: 12px;
+}
+
+.refinance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.refinance-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #5a6c7d;
+}
+
+.loan-comparison-calculator .result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.loan-comparison-calculator .compact-stats-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 768px) {
+  .loan-comparison-calculator .calculator-inputs {
+    padding: 24px 18px;
+  }
+
+  .loan-comparison-calculator .calculator-input {
+    font-size: 14px;
+  }
+
+  .loan-comparison-calculator .results-top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .loan-comparison-calculator .compact-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

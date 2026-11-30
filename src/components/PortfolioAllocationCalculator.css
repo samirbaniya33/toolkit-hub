@@ -1,0 +1,238 @@
+.portfolio-allocation-calculator {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.portfolio-allocation-calculator .calculator-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.portfolio-allocation-calculator .calculator-header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.portfolio-allocation-calculator .calculator-description {
+  font-size: 16px;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.portfolio-allocation-calculator .calculator-body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.portfolio-allocation-calculator .calculator-inputs {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.allocation-table {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.allocation-header,
+.allocation-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.6fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.allocation-header {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #5a6c7d;
+  letter-spacing: 0.5px;
+}
+
+.allocation-input {
+  width: 100%;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  background: #fff;
+}
+
+.allocation-input:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+}
+
+.remove-row {
+  border: 1px solid #e0e6ed;
+  background: #fff;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.remove-row:hover {
+  background: #f5f5f5;
+}
+
+.add-row {
+  align-self: flex-start;
+  border: none;
+  background: #111;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.portfolio-allocation-calculator .calculator-results {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.portfolio-allocation-calculator .results-summary-row {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.95fr) minmax(260px, 1.05fr);
+  gap: 20px;
+}
+
+.portfolio-allocation-calculator .result-card.primary {
+  /* background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%); */
+  /* color: white; */
+  border-radius: 16px;
+  padding: 24px 30px;
+  background: #fff;
+  border: 1px solid #eef2f5;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+.portfolio-allocation-calculator .result-label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+
+.portfolio-allocation-calculator .result-value.primary-value {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.portfolio-allocation-calculator .allocation-summary {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid #eef2f5;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+.target-warning {
+  font-size: 13px;
+  color: #b42318;
+  margin-bottom: 12px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.target-warning.show {
+  opacity: 1;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.portfolio-hero-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 190px;
+}
+
+.portfolio-allocation-calculator .allocation-overview-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 190px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px 30px;
+  border: 1px solid #eef2f5;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+.portfolio-allocation-calculator .overview-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2c3e50;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.summary-card {
+  background: #f8f9fb;
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid #edf0f3;
+}
+
+.summary-title {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 6px;
+}
+
+.summary-detail {
+  font-size: 13px;
+  color: #5a6c7d;
+}
+
+.summary-delta {
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.summary-delta.positive {
+  color: #1a7f37;
+}
+
+.summary-delta.negative {
+  color: #b42318;
+}
+
+@media (max-width: 768px) {
+  .portfolio-allocation-calculator .results-summary-row {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-allocation-calculator .calculator-inputs {
+    padding: 20px;
+  }
+
+  .allocation-header,
+  .allocation-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .allocation-header {
+    display: none;
+  }
+}

@@ -1,0 +1,285 @@
+.asset-allocation-calculator {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.asset-allocation-calculator .calculator-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.asset-allocation-calculator .calculator-header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.asset-allocation-calculator .calculator-description {
+  font-size: 16px;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.asset-allocation-calculator .calculator-body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.asset-allocation-calculator .calculator-inputs {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.asset-allocation-calculator .input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.asset-allocation-calculator .input-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #5a6c7d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.asset-allocation-calculator .input-wrapper {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  padding: 4px;
+  transition: all 0.3s ease;
+}
+
+.asset-allocation-calculator .input-wrapper:focus-within {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+}
+
+.asset-allocation-calculator .input-prefix {
+  padding: 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #7f8c8d;
+}
+
+.asset-allocation-calculator .calculator-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  background: transparent;
+}
+
+.asset-allocation-calculator .calculator-input::-webkit-inner-spin-button,
+.asset-allocation-calculator .calculator-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.asset-allocation-calculator .calculator-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.asset-allocation-calculator .custom-allocations {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid #edf0f3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.custom-header,
+.custom-row {
+  display: grid;
+  grid-template-columns: 1fr 0.6fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.custom-header {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #5a6c7d;
+}
+
+.custom-input {
+  border: 2px solid #e0e6ed;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.custom-input:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+}
+
+.add-row,
+.remove-row {
+  border: 1px solid #e0e6ed;
+  background: #fff;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-row {
+  background: #111;
+  color: #fff;
+  border: none;
+  align-self: flex-start;
+}
+
+.asset-allocation-calculator .calculator-results {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.asset-allocation-calculator .results-summary-row {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.95fr) minmax(260px, 1.05fr);
+  gap: 20px;
+}
+
+.asset-allocation-calculator .result-card.primary {
+  /* background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%); */
+  /* color: white; */
+  border-radius: 16px;
+  padding: 24px 30px;
+  background: #fff;
+  border: 1px solid #eef2f5;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+.asset-allocation-calculator .result-label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+
+.asset-allocation-calculator .result-value.primary-value {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.target-warning {
+  font-size: 13px;
+  color: #b42318;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.target-warning.show {
+  opacity: 1;
+}
+
+.asset-allocation-calculator .allocation-summary {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid #eef2f5;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.asset-allocation-hero-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 190px;
+}
+
+.asset-allocation-calculator .allocation-overview-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 190px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px 30px;
+  border: 1px solid #eef2f5;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+.asset-allocation-calculator .overview-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2c3e50;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.summary-card {
+  background: #f8f9fb;
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid #edf0f3;
+}
+
+.summary-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #2c3e50;
+}
+
+.summary-detail {
+  font-size: 13px;
+  color: #5a6c7d;
+}
+
+.summary-amount {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 6px;
+  color: #2c3e50;
+}
+
+@media (max-width: 768px) {
+  .asset-allocation-calculator .results-summary-row {
+    grid-template-columns: 1fr;
+  }
+
+  .asset-allocation-calculator .calculator-inputs {
+    padding: 20px;
+  }
+
+  .custom-header,
+  .custom-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .custom-header {
+    display: none;
+  }
+}

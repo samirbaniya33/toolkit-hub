@@ -1,0 +1,151 @@
+.bmi-calculator {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.bmi-calculator .calculator-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.bmi-calculator .calculator-header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.bmi-calculator .calculator-description {
+  font-size: 16px;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.bmi-calculator .calculator-body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.bmi-calculator .calculator-inputs {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  border-radius: 16px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 768px) {
+  .bmi-calculator .calculator-inputs {
+    padding: 30px 20px;
+  }
+}
+
+.bmi-calculator .input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bmi-calculator .input-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #5a6c7d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bmi-calculator .input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  padding: 4px;
+  transition: all 0.3s ease;
+}
+
+.bmi-calculator .input-wrapper:focus-within {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+}
+
+.bmi-calculator .calculator-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  background: transparent;
+}
+
+.bmi-calculator .calculator-input::-webkit-inner-spin-button,
+.bmi-calculator .calculator-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.bmi-calculator .calculator-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.bmi-calculator .input-suffix {
+  padding: 0 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #7f8c8d;
+}
+
+.bmi-calculator .calculator-results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.bmi-calculator .result-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px 30px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+  border: 1px solid #eef2f5;
+}
+
+.bmi-calculator .result-card.primary {
+  /* background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%); */
+  /* color: white; */
+  border: none;
+}
+
+.bmi-calculator .result-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.bmi-calculator .result-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.bmi-calculator .primary-value {
+  font-size: 36px;
+  /* color: white; */
+  margin: 0;
+}
+
+.bmi-calculator .result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}

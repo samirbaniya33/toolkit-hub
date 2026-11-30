@@ -1,0 +1,636 @@
+.photo-editor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1f2937;
+}
+
+.photo-editor .editor-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.photo-editor .editor-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0 0 6px 0;
+}
+
+.photo-editor .editor-header p {
+    color: #6b7280;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* Upload Area */
+.photo-editor .upload-area {
+    border: 2px dashed #d1d5db;
+    border-radius: 16px;
+    padding: 60px 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f9fafb;
+}
+
+.photo-editor .upload-area:hover {
+    border-color: #9ca3af;
+    background: #f3f4f6;
+    transform: translateY(-2px);
+}
+
+.photo-editor .upload-area .upload-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+    color: #6b7280;
+}
+
+.photo-editor .upload-area h3 {
+    color: #374151;
+    margin: 0 0 8px 0;
+    font-size: 1.2rem;
+}
+
+.photo-editor .upload-area p {
+    color: #9ca3af;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Workspace Layout */
+.photo-editor .editor-workspace {
+    display: grid;
+    grid-template-columns: 64px 1fr 300px;
+    gap: 16px;
+    min-height: 500px;
+}
+
+/* Toolbar (vertical icon bar) */
+.photo-editor .toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 8px 6px;
+    border: 1px solid #e5e7eb;
+    align-self: start;
+    position: sticky;
+    top: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.photo-editor .toolbar button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: transparent;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 8px 4px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    font-size: 0.6rem;
+    line-height: 1.2;
+}
+
+.photo-editor .toolbar button:hover {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.photo-editor .toolbar button.active {
+    background: #f0f0f0;
+    color: #111827;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.photo-editor .toolbar button .tool-icon {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.photo-editor .toolbar button .tool-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 48px;
+}
+
+/* Canvas Container */
+.photo-editor .canvas-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f9fafb;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+    position: relative;
+    min-height: 450px;
+}
+
+.photo-editor .canvas-container canvas {
+    max-width: 100%;
+    max-height: 550px;
+    display: block;
+    border-radius: 4px;
+}
+
+.photo-editor .canvas-container .crop-overlay {
+    position: absolute;
+    border: 2px dashed #4b5563;
+    background: rgba(75, 85, 99, 0.08);
+    cursor: crosshair;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Controls Panel */
+.photo-editor .controls-panel {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px 16px;
+    border: 1px solid #e5e7eb;
+    overflow-y: auto;
+    max-height: 600px;
+    align-self: start;
+    position: sticky;
+    top: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.photo-editor .controls-panel h3 {
+    color: #1f2937;
+    font-size: 1rem;
+    margin: 0 0 16px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.photo-editor .control-group {
+    margin-bottom: 18px;
+}
+
+.photo-editor .control-group label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #6b7280;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+}
+
+.photo-editor .control-group label span {
+    color: #374151;
+    font-weight: 600;
+    font-size: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.photo-editor .control-group input[type="range"] {
+    width: 100%;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #e5e7eb;
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+}
+
+.photo-editor .control-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #4b5563;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    transition: transform 0.15s ease;
+}
+
+.photo-editor .control-group input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.photo-editor .control-group input[type="number"] {
+    width: 100%;
+    padding: 8px 12px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    color: #1f2937;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.photo-editor .control-group input[type="number"]:focus {
+    border-color: #9ca3af;
+}
+
+.photo-editor .crop-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.photo-editor .crop-inputs .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.photo-editor .crop-inputs .input-group label {
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.photo-editor .crop-inputs .input-group input {
+    padding: 6px 8px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    color: #1f2937;
+    font-size: 0.85rem;
+    outline: none;
+}
+
+.photo-editor .crop-inputs .input-group input:focus {
+    border-color: #9ca3af;
+}
+
+/* Action Buttons */
+.photo-editor .action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.photo-editor .btn-apply {
+    padding: 10px 16px;
+    background: #4b5563;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.photo-editor .btn-apply:hover {
+    background: #374151;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.photo-editor .btn-reset {
+    padding: 10px 16px;
+    background: #fef2f2;
+    color: #ef4444;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.photo-editor .btn-reset:hover {
+    background: #fee2e2;
+}
+
+/* Top Action Bar */
+.photo-editor .top-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.photo-editor .top-actions .left-actions,
+.photo-editor .top-actions .right-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.photo-editor .btn-secondary {
+    padding: 8px 16px;
+    background: #f9fafb;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.photo-editor .btn-secondary:hover {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+}
+
+.photo-editor .btn-download {
+    padding: 8px 18px;
+    background: #4b5563;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.photo-editor .btn-download:hover {
+    background: #374151;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Image Info */
+.photo-editor .image-info {
+    display: flex;
+    gap: 16px;
+    padding: 10px 16px;
+    background: #f9fafb;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    border: 1px solid #e5e7eb;
+}
+
+.photo-editor .image-info span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.photo-editor .image-info strong {
+    color: #374151;
+}
+
+/* Quick filter buttons */
+.photo-editor .quick-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.photo-editor .quick-filters button {
+    padding: 8px 10px;
+    background: #f9fafb;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.photo-editor .quick-filters button:hover {
+    background: #f3f4f6;
+    color: #374151;
+    border-color: #d1d5db;
+}
+
+.photo-editor .quick-filters button.active {
+    background: #f0f0f0;
+    color: #111827;
+    border-color: #9ca3af;
+}
+
+/* Rotate buttons row */
+.photo-editor .rotate-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.photo-editor .rotate-buttons button {
+    padding: 10px;
+    background: #f9fafb;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.photo-editor .rotate-buttons button:hover {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+}
+
+/* History (undo/redo) */
+.photo-editor .history-count {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    text-align: center;
+    margin-top: 8px;
+}
+
+/* Mode toggle for components using photo-editor layout */
+.photo-editor .mode-toggle {
+    display: inline-flex;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.photo-editor .mode-toggle button {
+    padding: 8px 16px;
+    background: transparent;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+}
+
+.photo-editor .mode-toggle button.active {
+    background: #4b5563;
+    color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .photo-editor .editor-workspace {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .photo-editor .toolbar {
+        flex-direction: row;
+        overflow-x: auto;
+        position: static;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .photo-editor .controls-panel {
+        position: static;
+        max-height: none;
+    }
+
+    .photo-editor .canvas-container canvas {
+        max-height: 350px;
+    }
+}
+
+@media (max-width: 600px) {
+    .photo-editor {
+        padding: 12px;
+    }
+
+    .photo-editor .editor-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .photo-editor .editor-header p {
+        font-size: 0.85rem;
+    }
+
+    .photo-editor .top-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .photo-editor .top-actions .left-actions,
+    .photo-editor .top-actions .right-actions {
+        justify-content: center;
+    }
+
+    .photo-editor .controls-panel {
+        padding: 15px;
+    }
+
+    .photo-editor .control-group label {
+        font-size: 0.85rem;
+    }
+
+    .photo-editor .control-group input,
+    .photo-editor .control-group select {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .photo-editor .quick-filters {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .photo-editor .quick-filters button {
+        flex: 1 1 45%;
+        font-size: 11px;
+        padding: 8px 10px;
+    }
+
+    .photo-editor .btn-apply,
+    .photo-editor .btn-download,
+    .photo-editor .btn-secondary {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .photo-editor .result-area {
+        padding: 15px;
+    }
+
+    .photo-editor .result-area p {
+        font-size: 1rem;
+    }
+}
+
+/* ============================================
+   MOBILE RESPONSIVE GRID OVERRIDES
+   Override inline grid styles on mobile
+   ============================================ */
+@media (max-width: 768px) {
+    .video-frames-grid,
+    .batch-rename-grid,
+    .price-compare-grid,
+    .markdown-grid,
+    .scene-breakdown-grid,
+    .video-calc-grid,
+    .subtitle-preview-grid,
+    .border-radius-grid,
+    .video-extractor-grid,
+    .quick-filters {
+        grid-template-columns: 1fr !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .scene-breakdown-grid,
+    .subtitle-preview-grid {
+        height: auto !important;
+        min-height: auto !important;
+    }
+
+    [style*="gridTemplateColumns"][style*="1fr 1fr"],
+    [style*="grid-template-columns"][style*="1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    .editor-workspace[style*="gridTemplateColumns"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    .video-frames-grid > *,
+    .batch-rename-grid > *,
+    .price-compare-grid > *,
+    .markdown-grid > *,
+    .scene-breakdown-grid > *,
+    .video-calc-grid > *,
+    .subtitle-preview-grid > *,
+    .border-radius-grid > *,
+    .video-extractor-grid > * {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .controls-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .control-group,
+    .input-group {
+        width: 100% !important;
+    }
+
+    .control-group input,
+    .control-group select,
+    .control-group textarea {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}

@@ -1,0 +1,478 @@
+/* Income Tax Calculator - Blue Theme */
+.income-tax-calculator {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.calculator-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.calculator-header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.calculator-description {
+  font-size: 16px;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.calculator-body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.calculator-inputs {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  border-radius: 16px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.regime-selector-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.regime-selector {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.regime-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.regime-btn:hover {
+  border-color: #3498db;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.1);
+}
+
+.regime-btn.active {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  border-color: #3498db;
+  color: white;
+}
+
+.regime-desc {
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+.deductions-header {
+  margin: 16px 0 8px 0;
+  padding-top: 16px;
+  border-top: 2px solid #e0e6ed;
+}
+
+.deductions-header h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #5a6c7d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #5a6c7d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  padding: 4px;
+  transition: all 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: #3498db;
+  box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1);
+}
+
+.input-prefix {
+  padding: 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #7f8c8d;
+}
+
+.calculator-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 16px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #2c3e50;
+  background: transparent;
+}
+
+.calculator-input::placeholder {
+  color: #bdc3c7;
+  font-weight: 400;
+}
+
+.calculator-input::-webkit-inner-spin-button,
+.calculator-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.calculator-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.calculator-results {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.result-card {
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.result-card.primary {
+  /* background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); */
+  border: none;
+  padding: 30px;
+}
+
+.result-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.result-card.primary .result-label {
+  /* color: rgba(255, 255, 255, 0.9); */
+}
+
+.result-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.primary-value {
+  font-size: 42px;
+  /* color: white; */
+}
+
+.income-value {
+  color: #27ae60;
+}
+
+.regime-badge {
+  margin-top: 12px;
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.result-meta {
+  font-size: 13px;
+  color: #95a5a6;
+  margin-top: 8px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.breakdown-section {
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.breakdown-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 16px;
+}
+
+.breakdown-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #3498db;
+}
+
+.breakdown-item.deduction {
+  border-left-color: #e67e22;
+  background: #fef5e7;
+}
+
+.breakdown-item.total {
+  border-left-color: #27ae60;
+  background: linear-gradient(135deg, #d5f4e6 0%, #ffffff 100%);
+  font-weight: 600;
+}
+
+.breakdown-label {
+  font-size: 14px;
+  color: #5a6c7d;
+  font-weight: 500;
+}
+
+.breakdown-value {
+  font-size: 16px;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.formula-section {
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.formula-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 16px;
+}
+
+.deduction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.deduction-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border-left: 3px solid #3498db;
+}
+
+.deduction-label {
+  font-size: 14px;
+  color: #5a6c7d;
+}
+
+.deduction-amount {
+  font-size: 14px;
+  font-weight: 600;
+  color: #27ae60;
+}
+
+.tax-slab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tax-slab-item {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  align-items: center;
+}
+
+.tax-slab-item.total {
+  background: #e8f4fd;
+  border-left: 3px solid #3498db;
+  font-weight: 600;
+}
+
+.tax-slab-item.final {
+  background: linear-gradient(135deg, #d5f4e6 0%, #ffffff 100%);
+  border-left: 3px solid #27ae60;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.slab-range {
+  font-size: 14px;
+  color: #2c3e50;
+}
+
+.slab-rate {
+  font-size: 13px;
+  color: #7f8c8d;
+  text-align: center;
+}
+
+.slab-amount {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+  text-align: right;
+}
+
+.formula-note {
+  margin-top: 16px;
+  padding: 12px;
+  background: #f8f9fa;
+  border-left: 4px solid #3498db;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #5a6c7d;
+  line-height: 1.6;
+}
+
+.quick-examples {
+  padding: 20px;
+  background: white;
+  border: 1px solid #e0e6ed;
+  border-radius: 10px;
+}
+
+.examples-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5a6c7d;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.example-button {
+  padding: 14px 16px;
+  background: #f8f9fa;
+  border: 1px solid #e0e6ed;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.example-button:hover {
+  background: #3498db;
+  color: white;
+  border-color: #3498db;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.2);
+}
+
+.example-button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .income-tax-calculator {
+    padding: 10px;
+  }
+
+  .calculator-inputs {
+    padding: 30px 20px;
+  }
+
+  .calculator-header h2 {
+    font-size: 24px;
+  }
+
+  .primary-value {
+    font-size: 32px;
+  }
+
+  .result-value {
+    font-size: 20px;
+  }
+
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .examples-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .regime-selector {
+    grid-template-columns: 1fr;
+  }
+
+  .tax-slab-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .slab-rate,
+  .slab-amount {
+    text-align: left;
+  }
+}

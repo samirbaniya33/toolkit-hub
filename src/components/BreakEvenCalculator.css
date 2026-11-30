@@ -1,0 +1,642 @@
+/* Break-Even Calculator */
+.break-even-calculator {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.break-even-calculator .calculator-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.break-even-calculator .calculator-header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.break-even-calculator .calculator-description {
+  font-size: 16px;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.break-even-calculator .calculator-body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.break-even-calculator .calculator-inputs {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.break-even-calculator .input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.break-even-calculator .input-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #5a6c7d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.break-even-calculator .input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 2px;
+  transition: all 0.2s ease;
+}
+
+.break-even-calculator .input-wrapper:focus-within {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.break-even-calculator .input-prefix,
+.break-even-calculator .input-suffix {
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.break-even-calculator .calculator-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  background: transparent;
+}
+
+.break-even-calculator .calculator-input::placeholder {
+  color: #bdc3c7;
+  font-weight: 400;
+}
+
+.break-even-calculator .calculator-input::-webkit-inner-spin-button,
+.break-even-calculator .calculator-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.break-even-calculator .calculator-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.break-even-calculator .input-hint {
+  font-size: 12px;
+  color: #95a5a6;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.break-even-calculator .calculator-results {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.break-even-summary-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.break-even-analysis-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.break-even-info-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.break-even-calculator .result-card,
+.break-even-calculator .breakdown-section,
+.break-even-calculator .formula-section,
+.break-even-calculator .quick-examples {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.break-even-calculator .result-card {
+  text-align: center;
+}
+
+.break-even-calculator .result-card.primary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  padding: 24px;
+  border: 2px solid #4CAF50;
+}
+
+.break-even-calculator .result-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.break-even-calculator .result-card.profit {
+  background: linear-gradient(180deg, #effbf4 0%, #ffffff 100%);
+}
+
+.break-even-calculator .result-card.loss {
+  background: linear-gradient(180deg, #fff1f0 0%, #ffffff 100%);
+}
+
+.break-even-calculator .result-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #93a1aa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.break-even-calculator .result-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.break-even-calculator .primary-value {
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.break-even-calculator .contribution-value {
+  color: #16a085;
+}
+
+.break-even-calculator .target-value {
+  color: #3498db;
+}
+
+.break-even-calculator .breakeven-badge {
+  margin-top: 14px;
+  display: inline-flex;
+  align-self: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #059669;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.break-even-calculator .result-meta {
+  font-size: 13px;
+  color: #8fa0ad;
+  margin-top: 8px;
+}
+
+.break-even-calculator .breakdown-title,
+.break-even-calculator .formula-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 18px;
+}
+
+.break-even-calculator .position-grid,
+.break-even-calculator .formula-grid,
+.break-even-calculator .insights-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.break-even-calculator .position-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 14px;
+}
+
+.break-even-calculator .position-item.highlight.profit {
+  background: linear-gradient(180deg, #effbf4 0%, #ffffff 100%);
+}
+
+.break-even-calculator .position-item.highlight.loss {
+  background: linear-gradient(180deg, #fff1f0 0%, #ffffff 100%);
+}
+
+.break-even-calculator .position-label {
+  font-size: 13px;
+  color: #5a6c7d;
+  font-weight: 500;
+}
+
+.break-even-calculator .position-value {
+  font-size: 18px;
+  color: #2c3e50;
+  font-weight: 700;
+}
+
+.break-even-calculator .cost-breakdown {
+  display: grid;
+  gap: 14px;
+}
+
+.break-even-calculator .cost-item {
+  padding: 14px;
+  border-radius: 10px;
+  border-left: 3px solid #e5e7eb;
+}
+
+.break-even-calculator .cost-item.fixed {
+  background: #f9fafb;
+  border-left-color: #ef4444;
+}
+
+.break-even-calculator .cost-item.variable {
+  background: #f9fafb;
+  border-left-color: #f59e0b;
+}
+
+.break-even-calculator .cost-item.price {
+  background: #f9fafb;
+  border-left-color: #3b82f6;
+}
+
+.break-even-calculator .cost-item.contribution {
+  background: #f9fafb;
+  border-left-color: #4CAF50;
+}
+
+.break-even-calculator .cost-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.break-even-calculator .cost-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.break-even-calculator .cost-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.break-even-calculator .cost-desc {
+  font-size: 12px;
+  color: #7f8c8d;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.break-even-chart-card {
+  min-width: 0;
+}
+
+.break-even-calculator .chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.break-even-calculator .chart-legend {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.break-even-calculator .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #5a6c7d;
+}
+
+.break-even-calculator .legend-color,
+.break-even-calculator .legend-marker {
+  width: 24px;
+  height: 16px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.break-even-calculator .legend-color.revenue {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
+
+.break-even-calculator .legend-color.cost {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.break-even-calculator .legend-marker {
+  border: 3px dashed #16a085;
+}
+
+.break-even-calculator .chart {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 14px;
+  align-items: end;
+}
+
+.break-even-calculator .chart-y-axis {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 12px;
+  font-weight: 700;
+  color: #5a6c7d;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.break-even-calculator .chart-plot {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  height: 240px;
+  padding: 20px 16px 12px;
+  background: #f8fafc;
+  border-radius: 12px;
+  position: relative;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.break-even-calculator .chart-bar-group {
+  flex: 1 0 52px;
+  max-width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  height: 100%;
+}
+
+.break-even-calculator .breakeven-marker {
+  position: absolute;
+  top: -18px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #16a085;
+  background: white;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 2px solid #16a085;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.break-even-calculator .chart-bars {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.break-even-calculator .chart-bar {
+  flex: 1;
+  max-width: 24px;
+  border-radius: 8px 8px 0 0;
+  transition: opacity 0.2s ease;
+}
+
+.break-even-calculator .chart-bar:hover {
+  opacity: 0.85;
+}
+
+.break-even-calculator .revenue-bar {
+  background: linear-gradient(180deg, #5dade2 0%, #2980b9 100%);
+}
+
+.break-even-calculator .cost-bar {
+  background: linear-gradient(180deg, #ef5350 0%, #d84315 100%);
+}
+
+.break-even-calculator .chart-x-label {
+  font-size: 11px;
+  color: #7f8c8d;
+  text-align: center;
+}
+
+.break-even-calculator .chart-x-axis {
+  grid-column: 2;
+  text-align: right;
+  padding-right: 6px;
+}
+
+.break-even-calculator .x-label,
+.break-even-calculator .y-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #5a6c7d;
+}
+
+.break-even-calculator .formula-card,
+.break-even-calculator .insight-card {
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.break-even-calculator .formula-name,
+.break-even-calculator .insight-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4CAF50;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.break-even-calculator .formula-box {
+  background: #fff;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border-left: 3px solid #9ca3af;
+  font-family: inherit;
+  font-size: 13px;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.break-even-calculator .formula-example,
+.break-even-calculator .insight-desc,
+.break-even-calculator .formula-description {
+  font-size: 14px;
+  color: #5a6c7d;
+  line-height: 1.65;
+}
+
+.break-even-calculator .insight-card {
+  text-align: center;
+}
+
+.break-even-calculator .insight-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.break-even-calculator .formula-description ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.break-even-calculator .formula-description li {
+  padding: 7px 0 7px 18px;
+  position: relative;
+}
+
+.break-even-calculator .formula-description li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #16a085;
+  font-weight: 700;
+}
+
+.break-even-calculator .formula-note {
+  margin-top: 16px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 16px;
+}
+
+.break-even-calculator .quick-examples {
+  margin-top: 20px;
+}
+
+.break-even-calculator .examples-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #5a6c7d;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.break-even-calculator .examples-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.break-even-calculator .example-button {
+  padding: 18px 20px;
+  background: #f8f9fa;
+  border: 1px solid #d9e2ec;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.break-even-calculator .example-button:hover {
+  background: #16a085;
+  color: #fff;
+  border-color: #16a085;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(22, 160, 133, 0.18);
+}
+
+@media (max-width: 768px) {
+  .break-even-summary-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .break-even-analysis-layout,
+  .break-even-info-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .break-even-calculator .result-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .break-even-calculator {
+    padding: 10px;
+  }
+
+  .break-even-calculator .calculator-inputs {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .break-even-calculator .calculator-header h2 {
+    font-size: 22px;
+  }
+
+  .break-even-calculator .position-grid,
+  .break-even-calculator .formula-grid,
+  .break-even-calculator .insights-grid,
+  .break-even-calculator .examples-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .break-even-calculator .chart {
+    grid-template-columns: 20px 1fr;
+  }
+
+  .break-even-calculator .chart-plot {
+    height: 200px;
+    padding: 16px 10px 10px;
+  }
+
+  .break-even-calculator .chart-bar-group {
+    flex-basis: 36px;
+  }
+
+  .break-even-calculator .chart-bar {
+    max-width: 16px;
+  }
+
+  .break-even-calculator .chart-x-label {
+    font-size: 9px;
+  }
+}

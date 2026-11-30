@@ -1,0 +1,386 @@
+/* Retirement Calculator - Purple Theme */
+.retirement-calculator {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.calculator-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.calculator-header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.calculator-description {
+  font-size: 16px;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.calculator-body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.calculator-inputs {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  border-radius: 16px;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #5a6c7d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  padding: 4px;
+  transition: all 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: #9b59b6;
+  box-shadow: 0 0 0 4px rgba(155, 89, 182, 0.1);
+}
+
+.input-prefix {
+  padding: 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #7f8c8d;
+}
+
+.calculator-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 16px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #2c3e50;
+  background: transparent;
+}
+
+.calculator-input::placeholder {
+  color: #bdc3c7;
+  font-weight: 400;
+}
+
+.calculator-input::-webkit-inner-spin-button,
+.calculator-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.calculator-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.input-suffix {
+  padding: 0 16px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #7f8c8d;
+}
+
+.calculator-results {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.result-card {
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.result-card.primary {
+  /* background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); */
+  border: none;
+  padding: 30px;
+}
+
+.result-card.surplus {
+  border-color: #27ae60;
+  background: linear-gradient(135deg, #ffffff 0%, #d5f4e6 100%);
+}
+
+.result-card.shortfall {
+  border-color: #e74c3c;
+  background: linear-gradient(135deg, #ffffff 0%, #fadbd8 100%);
+}
+
+.result-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.result-card.primary .result-label {
+  /* color: rgba(255, 255, 255, 0.9); */
+}
+
+.result-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.primary-value {
+  font-size: 42px;
+  /* color: white; */
+}
+
+.surplus-value {
+  color: #27ae60;
+}
+
+.shortfall-value {
+  color: #e74c3c;
+}
+
+.action-value {
+  color: #f39c12;
+}
+
+.result-meta {
+  font-size: 13px;
+  color: #95a5a6;
+  margin-top: 8px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.breakdown-section {
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.breakdown-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+.breakdown-bar {
+  display: flex;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.breakdown-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.breakdown-segment:hover {
+  opacity: 0.9;
+}
+
+.breakdown-segment.savings {
+  background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+}
+
+.breakdown-segment.investments {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
+
+.segment-label {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.breakdown-legend {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #5a6c7d;
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.legend-color.savings {
+  background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+}
+
+.legend-color.investments {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
+
+.formula-section {
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.formula-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 16px;
+}
+
+.formula-description {
+  font-size: 14px;
+  color: #5a6c7d;
+  line-height: 1.6;
+}
+
+.formula-description ul {
+  list-style: none;
+  padding: 0;
+}
+
+.formula-description li {
+  padding: 4px 0;
+}
+
+.formula-note {
+  margin-top: 16px;
+  padding: 12px;
+  background: #f8f9fa;
+  border-left: 4px solid #9b59b6;
+  border-radius: 4px;
+}
+
+.quick-examples {
+  padding: 20px;
+  background: white;
+  border: 1px solid #e0e6ed;
+  border-radius: 10px;
+}
+
+.examples-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5a6c7d;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.example-button {
+  padding: 14px 16px;
+  background: #f8f9fa;
+  border: 1px solid #e0e6ed;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.example-button:hover {
+  background: #9b59b6;
+  color: white;
+  border-color: #9b59b6;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(155, 89, 182, 0.2);
+}
+
+.example-button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .retirement-calculator {
+    padding: 10px;
+  }
+
+  .calculator-inputs {
+    padding: 30px 20px;
+    grid-template-columns: 1fr;
+  }
+
+  .calculator-header h2 {
+    font-size: 24px;
+  }
+
+  .primary-value {
+    font-size: 32px;
+  }
+
+  .result-value {
+    font-size: 20px;
+  }
+
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .examples-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .breakdown-legend {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,282 @@
+.loan-eligibility-calculator {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.calculator-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.calculator-header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.calculator-description {
+  font-size: 16px;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.calculator-body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.calculator-inputs {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  border-radius: 16px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 768px) {
+  .calculator-inputs {
+    padding: 30px 20px;
+  }
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #5a6c7d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  padding: 4px;
+  transition: all 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+}
+
+.input-prefix {
+  padding: 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #7f8c8d;
+}
+
+.calculator-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 16px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #2c3e50;
+  background: transparent;
+}
+
+.calculator-input::placeholder {
+  color: #bdc3c7;
+  font-weight: 400;
+}
+
+.calculator-input::-webkit-inner-spin-button,
+.calculator-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.calculator-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.input-suffix {
+  padding: 0 16px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #7f8c8d;
+}
+
+.input-wrapper-with-toggle {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.tenure-toggle {
+  display: flex;
+  background: #e8ecf1;
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.toggle-btn {
+  border: none;
+  background: transparent;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #7f8c8d;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn.active {
+  background: white;
+  color: #2c3e50;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.foir-control {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.foir-slider {
+  flex: 1;
+}
+
+.foir-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2c3e50;
+  min-width: 52px;
+  text-align: right;
+}
+
+.foir-hint {
+  font-size: 12px;
+  color: #7f8c8d;
+}
+
+.loan-eligibility-calculator .calculator-results {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.loan-eligibility-calculator .results-top-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.05fr) minmax(320px, 1.35fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.loan-eligibility-calculator .result-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eef2f5;
+}
+
+.loan-eligibility-calculator .result-card.primary {
+  /* background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%); */
+  /* color: white; */
+  border: none;
+}
+
+.loan-eligibility-calculator .eligibility-hero-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.loan-eligibility-calculator .result-label {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+}
+
+.loan-eligibility-calculator .result-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-top: 6px;
+}
+
+.loan-eligibility-calculator .primary-value {
+  font-size: 32px;
+  /* color: white; */
+}
+
+.loan-eligibility-calculator .interest-value {
+  color: #e67e22;
+}
+
+.loan-eligibility-calculator .result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.loan-eligibility-calculator .compact-stats-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.loan-eligibility-calculator .compact-stats-grid .result-card {
+  min-height: 0;
+}
+
+.loan-eligibility-calculator .eligibility-note {
+  font-size: 13px;
+  color: #7f8c8d;
+  text-align: center;
+  background: white;
+  border: 1px solid #eef2f5;
+  border-radius: 14px;
+  padding: 16px 20px;
+}
+
+@media (max-width: 768px) {
+  .calculator-inputs {
+    padding: 24px 18px;
+  }
+
+  .calculator-input {
+    font-size: 18px;
+    padding: 12px;
+  }
+
+  .result-value {
+    font-size: 20px;
+  }
+
+  .primary-value {
+    font-size: 28px;
+  }
+
+  .loan-eligibility-calculator .results-top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .loan-eligibility-calculator .compact-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

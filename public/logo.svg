@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="16" fill="white"/>
+  <text
+    x="50"
+    y="68"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="36"
+    font-weight="800"
+    fill="#9ca3af"
+    text-anchor="middle"
+    letter-spacing="3"
+  >DSK</text>
+</svg>
+
+<!--
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180">
+  <defs>
+    <linearGradient id="bladeG" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C8D4DC"/>
+      <stop offset="40%" stop-color="#F0F4F8"/>
+      <stop offset="100%" stop-color="#A0ACB4"/>
+    </linearGradient>
+    <linearGradient id="handleG" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E03015"/>
+      <stop offset="50%" stop-color="#CC2000"/>
+      <stop offset="100%" stop-color="#991500"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="rotate(-50, 52, 90)">
+    <rect x="52" y="85" width="115" height="10" rx="3" fill="#7A1010"/>
+    <circle cx="75" cy="90" r="2" fill="#FF5555"/>
+    <line x1="75" y1="90" x2="90" y2="90" stroke="#FF5555" stroke-width="1.2"/>
+    <circle cx="90" cy="90" r="2" fill="#FF5555"/>
+    <line x1="90" y1="90" x2="102" y2="86" stroke="#FF5555" stroke-width="1.2"/>
+    <circle cx="102" cy="86" r="2" fill="#FF5555"/>
+    <line x1="102" y1="86" x2="114" y2="86" stroke="#FF5555" stroke-width="1.2"/>
+    <circle cx="114" cy="86" r="2" fill="#FF5555"/>
+  </g>
+
+  <g transform="rotate(-28, 52, 90)">
+    <rect x="52" y="85" width="125" height="10" rx="3" fill="#C42000"/>
+    <polygon points="177,85 186,90 177,95" fill="#787E88"/>
+    <rect x="68" y="85" width="2" height="10" rx="1" fill="#A01800" opacity="0.7"/>
+    <rect x="78" y="85" width="2" height="10" rx="1" fill="#A01800" opacity="0.7"/>
+    <rect x="88" y="85" width="2" height="10" rx="1" fill="#A01800" opacity="0.7"/>
+  </g>
+
+  <g transform="rotate(0, 52, 90)">
+    <polygon points="52,83 52,97 190,90" fill="url(#bladeG)"/>
+    <line x1="52" y1="83" x2="190" y2="90" stroke="#E8EEF4" stroke-width="0.8"/>
+    <line x1="52" y1="97" x2="190" y2="90" stroke="#C0C8D0" stroke-width="0.5" opacity="0.6"/>
+    <rect x="68" y="83" width="12" height="3" rx="1.5" fill="#9AA4AC"/>
+  </g>
+
+  <g transform="rotate(28, 52, 90)">
+    <rect x="52" y="85" width="120" height="10" rx="3" fill="#4A5A68"/>
+    <path d="M169,85 Q178,82 179,90 Q178,98 169,95 Z" fill="#3A4A58"/>
+    <rect x="172" y="88" width="5" height="4" rx="1" fill="#5A6A78"/>
+  </g>
+
+  <g transform="rotate(50, 52, 90)">
+    <rect x="52" y="85" width="115" height="10" rx="3" fill="#1E2A34"/>
+    <text x="110" y="93" font-size="7.5" font-family="monospace" fill="#00BBFF" text-anchor="middle">&lt;/&gt;</text>
+    <path d="M72,88 Q77,83 82,88" stroke="#00BBFF" stroke-width="1.3" fill="none"/>
+    <path d="M69,85 Q77,79 85,85" stroke="#00BBFF" stroke-width="1.3" fill="none" opacity="0.5"/>
+  </g>
+
+  <g transform="translate(105, 90) rotate(8)">
+    <circle cx="0" cy="0" r="15" fill="#424C58"/>
+    <circle cx="0" cy="0" r="8.5" fill="#272F38"/>
+    <rect x="-2.5" y="-18.5" width="5" height="6" rx="1" fill="#424C58"/>
+    <rect x="-2.5" y="12.5" width="5" height="6" rx="1" fill="#424C58"/>
+    <rect x="12.5" y="-2.5" width="6" height="5" rx="1" fill="#424C58"/>
+    <rect x="-18.5" y="-2.5" width="6" height="5" rx="1" fill="#424C58"/>
+    <g transform="rotate(45)">
+      <rect x="-2.5" y="-18.5" width="5" height="6" rx="1" fill="#424C58"/>
+      <rect x="-2.5" y="12.5" width="5" height="6" rx="1" fill="#424C58"/>
+      <rect x="12.5" y="-2.5" width="6" height="5" rx="1" fill="#424C58"/>
+      <rect x="-18.5" y="-2.5" width="6" height="5" rx="1" fill="#424C58"/>
+    </g>
+  </g>
+
+  <rect x="12" y="48" width="42" height="84" rx="10" fill="url(#handleG)"/>
+  <rect x="14" y="50" width="10" height="80" rx="6" fill="white" opacity="0.13"/>
+  <rect x="38" y="50" width="14" height="80" rx="6" fill="black" opacity="0.13"/>
+
+  <circle cx="33" cy="63" r="6" fill="#AA1500"/>
+  <circle cx="33" cy="63" r="4" fill="#881000"/>
+  <circle cx="33" cy="63" r="1.8" fill="#600C00"/>
+
+  <circle cx="33" cy="117" r="6" fill="#AA1500"/>
+  <circle cx="33" cy="117" r="4" fill="#881000"/>
+  <circle cx="33" cy="117" r="1.8" fill="#600C00"/>
+
+  <g transform="translate(33, 90)">
+    <path d="M0,-11 L8,-5.5 L8,4 L0,11 L-8,4 L-8,-5.5 Z" fill="white" opacity="0.95"/>
+    <rect x="-5" y="-2.5" width="10" height="5" rx="1.2" fill="#CC1400"/>
+    <rect x="-2.5" y="-5" width="5" height="10" rx="1.2" fill="#CC1400"/>
+  </g>
+</svg>
+-->

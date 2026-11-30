@@ -1,0 +1,264 @@
+.unit-converter {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+}
+
+.unit-converter-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.unit-converter-header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 6px;
+}
+
+.conversion-description {
+  font-size: 14px;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.unit-converter-body {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+}
+
+@media (max-width: 600px) {
+  .unit-converter-body {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .equals-sign-vertical {
+    display: none;
+  }
+}
+
+.unit-input-section,
+.unit-output-section {
+  width: 100%;
+}
+
+.unit-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5a6c7d;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.unit-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0;
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.unit-input-wrapper:focus-within {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.unit-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 12px 14px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  background: transparent;
+  min-width: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+}
+
+.unit-input::placeholder {
+  color: #bdc3c7;
+}
+
+/* Remove number input arrows */
+.unit-input::-webkit-inner-spin-button,
+.unit-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.unit-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.unit-result-wrapper {
+  background: #f9fafb;
+  padding: 0;
+}
+
+.unit-result-value {
+  flex: 1;
+  padding: 12px 14px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+  min-width: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+}
+
+.unit-suffix {
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.equals-sign-vertical {
+  font-size: 24px;
+  font-weight: 400;
+  color: #9ca3af;
+  text-align: center;
+  padding: 0 8px;
+  margin-bottom: 8px;
+}
+
+.unit-output-wrapper {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 2px;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+}
+
+.unit-output {
+  flex: 1;
+  padding: 12px 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.output-value {
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+  word-break: break-all;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+}
+
+.output-unit {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.output-placeholder {
+  font-size: 20px;
+  color: #d1d5db;
+  font-weight: 300;
+}
+
+.conversion-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 24px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+  .conversion-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.info-badge {
+  padding: 6px 14px;
+  background: #4CAF50;
+  color: white;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.formula-display {
+  font-size: 1.1rem;
+  color: #2c3e50;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Helvetica Neue', sans-serif !important;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: normal;
+}
+
+.quick-examples {
+  padding: 20px;
+  background: white;
+  border: 1px solid #e0e6ed;
+  border-radius: 10px;
+}
+
+.examples-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5a6c7d;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 10px;
+}
+
+.example-button {
+  padding: 12px;
+  background: #f8f9fa;
+  border: 1px solid #e0e6ed;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.example-button:hover {
+  background: #4CAF50;
+  color: white;
+  border-color: #4CAF50;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+}
+
+.example-button:active {
+  transform: translateY(0);
+}
