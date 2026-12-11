@@ -268,6 +268,7 @@ const ImageMetadataRemover = lazy(() => import('./components/ImageMetadataRemove
 const WatermarkTool = lazy(() => import('./components/WatermarkTool'));
 const VideoFrameExtractor = lazy(() => import('./components/VideoFrameExtractor'));
 const ScreenRecorder = lazy(() => import('./components/ScreenRecorder'));
+const VideoEditor = lazy(() => import('./components/VideoEditor'));
 const VideoCalculators = lazy(() => import('./components/VideoCalculators'));
 const SubtitleTimeShifter = lazy(() => import('./components/SubtitleTimeShifter'));
 const CinematographyTools = lazy(() => import('./components/CinematographyTools'));
@@ -335,6 +336,7 @@ const Papa = lazy(() => import('papaparse'));
 function App() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [selectedConversion, setSelectedConversion] = useState('');
+  const [videoEditorInput, setVideoEditorInput] = useState(null);
   const [isConverting, setIsConverting] = useState(false);
   const [message, setMessage] = useState('');
   const [inputPreview, setInputPreview] = useState(null);
@@ -826,6 +828,7 @@ function App() {
     { key: 'subtitle-shifter', label: 'Subtitle Shifter', category: 'Video Tools', description: 'Sync SRT/VTT files' },
     { key: 'cinematography-tools', label: 'Cinematography Suite', category: 'Video Tools', description: 'Shot list, Lighting, 180 Rule' },
     { key: 'screen-recorder', label: 'Screen Recorder', category: 'Video Tools', description: 'Record a screen, window, or tab' },
+    { key: 'video-editor', label: 'Trim Video', category: 'Video Editor', description: 'Preview and export a selected clip' },
   ];
 
   // Organize financial calculators by category
@@ -874,7 +877,7 @@ function App() {
   ]);
 
   const mediaDomainCategories = new Set([
-    'Photo Editing Tools', 'Video Tools', 'Audio & Music'
+    'Photo Editing Tools', 'Video Tools', 'Video Editor', 'Audio & Music'
   ]);
 
   const utilityDomainCategories = new Set([
@@ -1180,8 +1183,9 @@ function App() {
   };
 
   const handleToolSelect = (toolKey, options = {}) => {
-    const { updateUrl = true } = options;
+    const { updateUrl = true, recording = null } = options;
     setSelectedConversion(toolKey);
+    setVideoEditorInput(recording);
     setSearchQuery('');
     setShowSearchResults(false);
     setSelectedFile(null);
@@ -2826,7 +2830,9 @@ function App() {
             ) : selectedConversion === 'video-extractor' ? (
               <VideoFrameExtractor />
             ) : selectedConversion === 'screen-recorder' ? (
-              <ScreenRecorder />
+              <ScreenRecorder onEditRecording={(recording) => handleToolSelect('video-editor', { recording })} />
+            ) : selectedConversion === 'video-editor' ? (
+              <VideoEditor initialVideo={videoEditorInput} />
             ) : selectedConversion === 'video-calculators' ? (
               <VideoCalculators />
             ) : selectedConversion === 'subtitle-shifter' ? (
@@ -3224,7 +3230,8 @@ function App() {
 
             <FinanceFallbackChart
               enabled={isFinancialCalculator() && !isUnitConversion() &&
-                selectedConversion !== 'loan-prepayment' && selectedConversion !== 'screen-recorder'}
+                selectedConversion !== 'loan-prepayment' && selectedConversion !== 'screen-recorder' &&
+                selectedConversion !== 'video-editor'}
               selectedConversion={selectedConversion}
             />
             </Suspense>

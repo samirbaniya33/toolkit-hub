@@ -13,7 +13,7 @@ function stopCapture(session) {
   releaseCapture(session);
 }
 
-export default function ScreenRecorder() {
+export default function ScreenRecorder({ onEditRecording }) {
   const [status, setStatus] = useState('idle');
   const [includeMic, setIncludeMic] = useState(false);
   const [recording, setRecording] = useState(null);
@@ -33,13 +33,14 @@ export default function ScreenRecorder() {
   useEffect(() => {
     if (status !== 'recording') return;
     const start = sessionRef.current.startedAt;
-    const timer = setInterval(() => setSeconds(Math.floor((Date.now() - start) / 1000)), 1000);
+    const timer = setInterval(() => setSeconds(Math.floor((performance.now() - start) / 1000)), 1000);
     return () => clearInterval(timer);
   }, [status]);
 
   function finishRecording(session) {
     if (sessionRef.current !== session || session.stopping) return;
     session.stopping = true;
+    session.stoppedAt = performance.now();
     setStatus('stopping');
     stopCapture(session);
   }
@@ -126,7 +127,12 @@ export default function ScreenRecorder() {
         if (recordingUrlRef.current) URL.revokeObjectURL(recordingUrlRef.current);
         recordingUrlRef.current = url;
         const extension = type.split(';')[0].split('/')[1];
-        setRecording({ url, filename: `screen-recording-${Date.now()}${extension ? `.${extension}` : ''}` });
+        setRecording({
+          url,
+          blob,
+          filename: `screen-recording-${Date.now()}${extension ? `.${extension}` : ''}`,
+          duration: ((session.stoppedAt ?? performance.now()) - session.startedAt) / 1000,
+        });
       };
       recorder.onerror = () => {
         if (sessionRef.current !== session) return;
@@ -135,7 +141,7 @@ export default function ScreenRecorder() {
       };
 
       recorder.start(1000);
-      session.startedAt = Date.now();
+      session.startedAt = performance.now();
       setSeconds(0);
       setStatus('recording');
     } catch {
@@ -182,7 +188,16 @@ export default function ScreenRecorder() {
         {status === 'idle' && recording && (
           <div className="canvas-container" style={{ flexDirection: 'column', gap: 16 }}>
             <video src={recording.url} controls aria-label="Recording preview" style={{ width: '100%', maxHeight: 420 }} />
-            <a className="btn-download" href={recording.url} download={recording.filename}>Download video</a>
+            <div className="top-actions">
+              <a className="btn-download" href={recording.url} download={recording.filename}>Download video</a>
+              {onEditRecording && (
+                <button type="button" className="btn-secondary" onClick={() => onEditRecording({
+                  blob: recording.blob,
+                  filename: recording.filename,
+                  duration: recording.duration,
+                })}>Edit recording</button>
+              )}
+            </div>
           </div>
         )}
         {supported && status === 'idle' && !recording && (
