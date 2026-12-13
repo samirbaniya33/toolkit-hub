@@ -102,6 +102,8 @@ This app can be deployed to any static hosting service:
 - **GitHub Pages**
   - Push the `dist` folder to the `gh-pages` branch
 
+Internet Speed Test uses the same-origin `/api/internet-speed` endpoint. The Vercel project serves it as a function, and Vite provides it during local development and preview. Static hosts need to serve that endpoint to enable the test.
+
 ## Browser Compatibility
 
 Works on all modern browsers:

@@ -1,0 +1,101 @@
+.pdf-redactor {
+    max-width: 1100px;
+    margin-inline: auto;
+}
+
+.redactor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.redactor-filename {
+    overflow-wrap: anywhere;
+}
+
+.redactor-workspace {
+    display: grid;
+    justify-items: start;
+    min-width: 0;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.redactor-workspace p {
+    margin: 0;
+}
+
+.redactor-page {
+    position: relative;
+    max-width: 100%;
+    box-shadow: 0 0 0 1px #cbd5e1, 0 2px 9px rgb(15 23 42 / 10%);
+    user-select: none;
+}
+
+.redactor-page.is-drawing {
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.redactor-page canvas {
+    display: block;
+    width: 100%;
+}
+
+.redactor-box {
+    position: absolute;
+    background: #000;
+    pointer-events: none;
+}
+
+.redactor-box.is-selected {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+}
+
+.redactor-box-controls {
+    display: grid;
+    gap: 10px;
+    align-items: start;
+    width: 100%;
+}
+
+.redactor-box-controls select,
+.redactor-box-controls input {
+    min-width: 0;
+    padding: 6px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    color: #374151;
+    background: #fff;
+}
+
+.redactor-box-controls fieldset {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 380px;
+    min-width: 0;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+}
+
+.redactor-box-controls fieldset label {
+    display: grid;
+    gap: 4px;
+}
+
+.redactor-error {
+    color: #a72929;
+}
+
+.redactor-offline {
+    margin-top: 18px;
+}
+
+.pdf-redactor button:disabled {
+    opacity: .55;
+    cursor: default;
+    transform: none;
+}

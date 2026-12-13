@@ -1,0 +1,196 @@
+.dictionary .calculator-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dictionary-languages {
+  justify-content: center;
+}
+
+.dictionary-search {
+  display: flex;
+  gap: 10px;
+}
+
+.dictionary-search .calculator-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.dictionary-search .edu-action {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.dictionary-hint {
+  margin: -4px 0 0;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.dictionary-word-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.dictionary-word-list-label {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.dictionary-chip,
+.dictionary-clear {
+  border: 1px solid #d6dde4;
+  background: #f6f8fa;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.dictionary-chip:hover {
+  background: #e8eef4;
+}
+
+.dictionary-clear {
+  background: transparent;
+  border-style: dashed;
+}
+
+.dictionary-error {
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0;
+}
+
+.dictionary-error .dictionary-word-list-label {
+  color: #2c3e50;
+}
+
+.dictionary-result {
+  background: white;
+  border: 1px solid #eef2f5;
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+.dictionary-headword {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.dictionary-headword h3 {
+  margin: 0;
+  font-size: 30px;
+  color: #2c3e50;
+}
+
+.dictionary-roman {
+  font-size: 18px;
+  font-style: italic;
+  color: #4a6075;
+}
+
+.dictionary-phonetic {
+  font-size: 18px;
+  opacity: 0.7;
+}
+
+.dictionary-audio {
+  border: 1px solid #d6dde4;
+  background: #f6f8fa;
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.dictionary-note {
+  margin: 0 0 8px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.dictionary-meaning {
+  border-top: 1px solid #eef2f5;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+.dictionary-meaning h4 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: baseline;
+  margin: 0 0 8px;
+  font-style: italic;
+  text-transform: lowercase;
+  color: #4a6075;
+}
+
+.dictionary-entry-roman,
+.dictionary-entry-ipa {
+  font-weight: 400;
+  text-transform: none;
+  opacity: 0.75;
+}
+
+.dictionary-meaning ol {
+  margin: 0;
+  padding-left: 22px;
+  line-height: 1.55;
+}
+
+.dictionary-meaning li + li {
+  margin-top: 6px;
+}
+
+.dictionary-link {
+  margin-left: 6px;
+  border: none;
+  background: none;
+  padding: 0;
+  color: #2e7d32;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dictionary-example {
+  margin: 2px 0 0;
+  font-style: italic;
+  opacity: 0.75;
+}
+
+.dictionary-translation {
+  display: block;
+  font-style: normal;
+  opacity: 0.85;
+}
+
+.dictionary-more {
+  margin-top: 8px;
+  border: none;
+  background: none;
+  padding: 0;
+  color: #2e7d32;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dictionary-source {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.7;
+  text-align: center;
+}

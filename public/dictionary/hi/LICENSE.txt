@@ -1,0 +1,5 @@
+Hindi/Marathi dictionary data is derived from English Wiktionary (https://en.wiktionary.org),
+extracted by Wiktextract / kaikki.org (https://kaikki.org).
+Wiktionary content is available under the Creative Commons Attribution-ShareAlike 4.0 License
+(https://creativecommons.org/licenses/by-sa/4.0/) and the GNU Free Documentation License.
+This derived data is shared under the same CC BY-SA 4.0 license.

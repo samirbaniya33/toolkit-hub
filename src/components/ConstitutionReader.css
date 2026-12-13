@@ -1,0 +1,81 @@
+.constitution-reader .constitution-source,
+.constitution-reader .constitution-page-header,
+.constitution-reader .constitution-pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.constitution-reader .constitution-source {
+  font-size: 13px;
+}
+
+.constitution-reader .constitution-source a {
+  color: #286e31;
+}
+
+.constitution-reader .edu-action {
+  margin: 0;
+}
+
+.constitution-reader .constitution-matches p {
+  margin-block: 0 8px;
+}
+
+.constitution-reader .constitution-matches ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  max-height: 18rem;
+  overflow: auto;
+}
+
+.constitution-reader .constitution-matches li + li {
+  margin-top: 6px;
+}
+
+.constitution-reader .constitution-matches button:not(.edu-action) {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #f6f8fa;
+  text-align: start;
+  color: #2c3e50;
+  cursor: pointer;
+}
+
+.constitution-reader .constitution-matches button:hover:not(.edu-action) {
+  background: #eef3ef;
+}
+
+.constitution-reader .constitution-page-header,
+.constitution-reader .constitution-pagination {
+  justify-content: space-between;
+}
+
+.constitution-reader .constitution-page-header h3,
+.constitution-reader .constitution-notice {
+  margin: 0;
+}
+
+.constitution-reader .constitution-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  margin-block: 20px;
+  color: #263238;
+  overflow-wrap: anywhere;
+}
+
+.constitution-reader .constitution-text > * {
+  display: block;
+}
+
+.constitution-reader .constitution-text mark {
+  background: #dff3df;
+  color: inherit;
+}

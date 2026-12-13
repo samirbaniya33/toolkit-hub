@@ -12,7 +12,16 @@ import { convertersWithPreview } from './utils/convertersWithPreview';
 import { downloadFile } from './utils/converters';
 import FilePreview from './components/FilePreview';
 import EnhancedEditor from './components/EnhancedEditor';
+import ConstitutionReader from './components/ConstitutionReader';
+import PropertyRates from './components/PropertyRates';
+import DocumentScanner from './components/DocumentScanner';
+import DuplicateFileFinder from './components/DuplicateFileFinder';
+import PdfRedactor from './components/PdfRedactor';
+import PdfVersionCompare from './components/PdfVersionCompare';
+import PerpetualCalendar from './components/PerpetualCalendar';
+import AngleMeter from './components/AngleMeter';
 const UnitConverter = lazy(() => import('./components/UnitConverter'));
+const InternetSpeedTest = lazy(() => import('./components/InternetSpeedTest'));
 const LoanEMICalculator = lazy(() => import('./components/LoanEMICalculator'));
 const LoanPrepaymentCalculator = lazy(() => import('./components/LoanPrepaymentCalculator'));
 const LoanEligibilityCalculator = lazy(() => import('./components/LoanEligibilityCalculator'));
@@ -166,6 +175,7 @@ const KeywordDensityChecker = lazy(() => import('./components/KeywordDensityChec
 const ReadabilityCalculator = lazy(() => import('./components/ReadabilityCalculator'));
 const LoremIpsumGenerator = lazy(() => import('./components/LoremIpsumGenerator'));
 const TextRandomizer = lazy(() => import('./components/TextRandomizer'));
+const Dictionary = lazy(() => import('./components/Dictionary'));
 const Stopwatch = lazy(() => import('./components/Stopwatch'));
 const CountdownTimer = lazy(() => import('./components/CountdownTimer'));
 const PomodoroTimer = lazy(() => import('./components/PomodoroTimer'));
@@ -469,6 +479,7 @@ function App() {
     { key: 'fuel-consumption', label: 'Fuel Consumption Calculator', category: 'Energy & Utility Tools', description: 'Fuel needed and cost' },
 
     // Developer / IT Tools
+    { key: 'internet-speed-test', label: 'Internet Speed Test', category: 'Developer / IT Tools', description: 'Measure download, upload and response time' },
     { key: 'base64-tool', label: 'Base64 Encoder / Decoder', category: 'Developer / IT Tools', description: 'Encode or decode Base64' },
     { key: 'json-formatter', label: 'JSON Formatter / Validator', category: 'Developer / IT Tools', description: 'Pretty-print JSON' },
     { key: 'xml-formatter', label: 'XML Formatter', category: 'Developer / IT Tools', description: 'Format and validate XML' },
@@ -513,6 +524,8 @@ function App() {
     { key: 'readability-calculator', label: 'Readability Score Calculator', category: 'Text & Document Tools', description: 'Flesch, Fog, SMOG scores' },
     { key: 'lorem-ipsum', label: 'Lorem Ipsum Generator', category: 'Text & Document Tools', description: 'Generate placeholder text' },
     { key: 'text-randomizer', label: 'Text Randomizer', category: 'Text & Document Tools', description: 'Shuffle lines/words/chars' },
+    { key: 'constitution', label: 'Constitution of India', category: 'Text & Document Tools', description: 'Search Articles, Parts and Schedules offline' },
+    { key: 'dictionary', label: 'Dictionary (English, Hindi, Marathi)', category: 'Text & Document Tools', description: 'Offline meanings, examples & synonyms' },
 
     // CSS / Design Tools
     { key: 'base-converter', label: 'Base Converter', category: 'CSS / Design Tools', description: 'Binary/Hex/Decimal conversion' },
@@ -614,6 +627,8 @@ function App() {
     { key: 'age-calculator', label: 'Age Calculator', category: 'Productivity & Shopping', description: 'Exact age, zodiac, fun facts' },
     { key: 'tip-calculator', label: 'Tip Calculator', category: 'Productivity & Shopping', description: 'Bill splitting with tip' },
     { key: 'date-difference', label: 'Date Difference Calculator', category: 'Productivity & Shopping', description: 'Duration between two dates' },
+    { key: 'perpetual-calendar', label: 'Perpetual Calendar', category: 'Productivity & Shopping', description: 'Find weekdays and print 50- or 100-year charts' },
+    { key: 'angle-meter', label: 'Angle Meter', category: 'Productivity & Shopping', description: 'Measure a turn or tilt from any starting position' },
     { key: 'probability-calculator', label: 'Probability Calculator', category: 'Education & Mathematics', description: 'nCr, nPr, probability' },
     { key: 'statistics-calculator', label: 'Statistics Calculator', category: 'Education & Mathematics', description: 'Mean, median, mode, SD, Var' },
     { key: 'gpa-calculator', label: 'GPA / CGPA Calculator', category: 'Education & Mathematics', description: 'Weighted GPA' },
@@ -737,6 +752,7 @@ function App() {
     // Mortgage Calculators
     { key: 'home-loan-emi', label: 'Home Loan EMI Calculator', category: 'Mortgage Calculators', description: 'Calculate home loan EMI' },
     { key: 'mortgage-affordability', label: 'Mortgage Affordability Calculator', category: 'Mortgage Calculators', description: 'How much home can you afford' },
+    { key: 'property-rates', label: 'Indian Property Rates', category: 'Mortgage Calculators', description: 'Compare city benchmarks, locality rents and property listings' },
     { key: 'property-roi', label: 'Property ROI Calculator', category: 'Mortgage Calculators', description: 'ROI on rental property' },
     { key: 'rent-vs-buy', label: 'Rent vs Buy Calculator', category: 'Mortgage Calculators', description: 'Compare renting vs buying' },
 
@@ -794,6 +810,7 @@ function App() {
 
     // Photo Editing Tools
     { key: 'photo-editor', label: 'Photo Editor', category: 'Photo Editing Tools', description: 'Crop, resize, rotate, filters & adjustments' },
+    { key: 'document-scanner', label: 'Document Scanner', category: 'Photo Editing Tools', description: 'Scan with your camera and save as a PDF' },
 
     // Security & Privacy
     { key: 'aes-encryptor', label: 'AES Encryptor (Offline)', category: 'Security & Privacy', description: 'Encrypt text securely in browser' },
@@ -813,7 +830,10 @@ function App() {
 
     // File Utilities
     { key: 'batch-renamer', label: 'Batch File Renamer', category: 'File Utilities', description: 'Generate rename scripts' },
+    { key: 'duplicate-file-finder', label: 'Duplicate File Finder', category: 'File Utilities', description: 'Find files with identical contents' },
     { key: 'pdf-tools', label: 'PDF Merge & Split', category: 'File Utilities', description: 'Merge or extract PDF pages' },
+    { key: 'pdf-redactor', label: 'PDF Redactor', category: 'File Utilities', description: 'Cover sensitive areas and save a redacted PDF' },
+    { key: 'pdf-version-compare', label: 'PDF Version Compare', category: 'File Utilities', description: 'Compare PDFs and highlight changed pages' },
 
     // Photo Editing Tools (Expanded)
     { key: 'metadata-remover', label: 'Exif Metadata Remover', category: 'Photo Editing Tools', description: 'Strip hidden data from images' },
@@ -2420,6 +2440,10 @@ function App() {
               <LoremIpsumGenerator />
             ) : selectedConversion === 'text-randomizer' ? (
               <TextRandomizer />
+            ) : selectedConversion === 'constitution' ? (
+              <ConstitutionReader />
+            ) : selectedConversion === 'dictionary' ? (
+              <Dictionary />
             ) : selectedConversion === 'sql-formatter' ? (
               <SqlFormatter />
             ) : selectedConversion === 'gratuity-calculator' ? (
@@ -2603,8 +2627,14 @@ function App() {
               <AgeCalculator />
             ) : selectedConversion === 'tip-calculator' ? (
               <TipCalculator />
+            ) : selectedConversion === 'internet-speed-test' ? (
+              <InternetSpeedTest />
             ) : selectedConversion === 'date-difference' ? (
               <DateDifferenceCalculator />
+            ) : selectedConversion === 'perpetual-calendar' ? (
+              <PerpetualCalendar />
+            ) : selectedConversion === 'angle-meter' ? (
+              <AngleMeter />
             ) : selectedConversion === 'probability-calculator' ? (
               /* Probability Calculator */
               <ProbabilityCalculator />
@@ -2803,6 +2833,8 @@ function App() {
               <OceanographyCalculator />
             ) : selectedConversion === 'photo-editor' ? (
               <PhotoEditor />
+            ) : selectedConversion === 'document-scanner' ? (
+              <DocumentScanner />
             ) : selectedConversion === 'aes-encryptor' ? (
               <AesEncryptor />
             ) : selectedConversion === 'audio-tools' ? (
@@ -2821,6 +2853,8 @@ function App() {
               <QrCodeGenerator />
             ) : selectedConversion === 'batch-renamer' ? (
               <BatchRenamer />
+            ) : selectedConversion === 'duplicate-file-finder' ? (
+              <DuplicateFileFinder />
             ) : selectedConversion === 'metadata-remover' ? (
               <ImageMetadataRemover />
             ) : selectedConversion === 'watermark-tool' ? (
@@ -2841,12 +2875,18 @@ function App() {
               <CinematographyTools />
             ) : selectedConversion === 'pdf-tools' ? (
               <PdfTools />
+            ) : selectedConversion === 'pdf-redactor' ? (
+              <PdfRedactor />
+            ) : selectedConversion === 'pdf-version-compare' ? (
+              <PdfVersionCompare />
             ) : selectedConversion === 'home-loan-emi' ? (
               /* Home Loan EMI Calculator */
               <HomeLoanCalculator />
             ) : selectedConversion === 'mortgage-affordability' ? (
               /* Mortgage Affordability Calculator */
               <MortgageAffordabilityCalculator />
+            ) : selectedConversion === 'property-rates' ? (
+              <PropertyRates />
             ) : selectedConversion === 'property-roi' ? (
               /* Property ROI Calculator */
               <PropertyROICalculator />
@@ -3231,7 +3271,8 @@ function App() {
             <FinanceFallbackChart
               enabled={isFinancialCalculator() && !isUnitConversion() &&
                 selectedConversion !== 'loan-prepayment' && selectedConversion !== 'screen-recorder' &&
-                selectedConversion !== 'video-editor'}
+                selectedConversion !== 'video-editor' && selectedConversion !== 'dictionary' &&
+                selectedConversion !== 'constitution' && selectedConversion !== 'property-rates'}
               selectedConversion={selectedConversion}
             />
             </Suspense>

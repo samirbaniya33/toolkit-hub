@@ -1,0 +1,59 @@
+.internet-speed {
+    max-width: 800px;
+    margin-inline: auto;
+}
+
+.internet-speed-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-block: 16px;
+}
+
+.internet-speed-results > div {
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+}
+
+.internet-speed-results dt {
+    font-size: .875rem;
+}
+
+.internet-speed-results dd {
+    margin: 8px 0 0;
+    font-size: clamp(1.1rem, 4vw, 1.9rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+}
+
+.internet-speed-results dd span {
+    margin-inline-start: 4px;
+    font-size: .78rem;
+    font-weight: 500;
+}
+
+.internet-speed-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.internet-speed-note {
+    font-size: .875rem;
+}
+
+.internet-speed-error {
+    color: #a72929;
+}
+
+.internet-speed button:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+@media (max-width: 400px) {
+    .internet-speed-results {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

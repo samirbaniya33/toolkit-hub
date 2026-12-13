@@ -1,0 +1,185 @@
+.property-rates .property-rates-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.property-rates-result h3 {
+  margin: 0;
+}
+
+.property-rates-result p {
+  margin: 8px 0 0;
+}
+
+.property-rates-result .property-rates-amount {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #286e31;
+}
+
+.property-rates-amount span {
+  font-size: .9rem;
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.property-rates-total strong {
+  display: block;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.property-rates-comparison summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.property-rates-comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.property-rates-comparison th,
+.property-rates-comparison td {
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.property-rates-comparison th:last-child,
+.property-rates-comparison td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.property-rates-comparison tbody th {
+  font-weight: 400;
+}
+
+.property-rates-source {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.property-rates-source a {
+  color: #286e31;
+}
+
+.property-rates-source .edu-action {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .property-rates .property-rates-inputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.property-rates-listings h3 {
+  margin: 0 0 12px;
+}
+
+.property-rates-listing-controls,
+.property-rates-listing-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.property-rates-listing-row {
+  min-width: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px 12px;
+}
+
+.property-rates-listing-row legend {
+  padding: 0 4px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.property-rates-listing-summary {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #eef6ee;
+}
+
+.property-rates-listing-summary p {
+  margin: 4px 0;
+}
+
+@media (max-width: 600px) {
+  .property-rates-listing-controls,
+  .property-rates-listing-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.property-rates-locality h3 {
+  margin: 0;
+}
+
+.property-rates-locality-table {
+  overflow-x: auto;
+}
+
+.property-rates-locality-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.property-rates-locality-table caption {
+  text-align: left;
+  font-weight: 650;
+  margin-block: 4px 8px;
+}
+
+.property-rates-locality-table th,
+.property-rates-locality-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: right;
+}
+
+.property-rates-locality-table tr > :first-child {
+  text-align: left;
+}
+
+.property-rates-locality-table td {
+  white-space: nowrap;
+}
+
+.property-rates-locality-note {
+  font-size: .875rem;
+}
+
+.property-rates-locality-snapshot {
+  margin-top: 14px;
+}
+
+.property-rates-locality-snapshot .property-rates-source {
+  margin-top: 8px;
+}
+
+.property-rates-postal-matches {
+  margin-block: 12px;
+}
+
+.property-rates-postal-matches summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.property-rates-postal-matches ul {
+  padding-inline-start: 22px;
+  max-height: 14rem;
+  overflow-y: auto;
+}

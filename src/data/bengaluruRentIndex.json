@@ -1,0 +1,540 @@
+{
+  "asOf": "2026-12-14",
+  "source": {
+    "label": "RentWise Bangalore Rent Index",
+    "url": "https://rentwise.devshipit.com/data",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "areas": {
+    "AECS Layout": [
+      {
+        "configuration": "2BHK",
+        "median": 42000,
+        "p25": 37000,
+        "p75": 46000,
+        "listings": 3
+      }
+    ],
+    "Banashankari": [
+      {
+        "configuration": "1BHK",
+        "median": 24000,
+        "p25": 24000,
+        "p75": 25500,
+        "listings": 3
+      },
+      {
+        "configuration": "2BHK",
+        "median": 35000,
+        "p25": 32000,
+        "p75": 38000,
+        "listings": 5
+      },
+      {
+        "configuration": "3BHK",
+        "median": 50000,
+        "p25": 49000,
+        "p75": 60000,
+        "listings": 13
+      }
+    ],
+    "Bellandur": [
+      {
+        "configuration": "2BHK",
+        "median": 63000,
+        "p25": 58750,
+        "p75": 65000,
+        "listings": 8
+      },
+      {
+        "configuration": "3BHK",
+        "median": 91500,
+        "p25": 85000,
+        "p75": 103750,
+        "listings": 26
+      }
+    ],
+    "Brookefield": [
+      {
+        "configuration": "2BHK",
+        "median": 51500,
+        "p25": 48750,
+        "p75": 60000,
+        "listings": 8
+      },
+      {
+        "configuration": "3BHK",
+        "median": 65000,
+        "p25": 61500,
+        "p75": 70000,
+        "listings": 15
+      }
+    ],
+    "Chinnapanna Halli": [
+      {
+        "configuration": "1BHK",
+        "median": 19500,
+        "p25": 18250,
+        "p75": 21750,
+        "listings": 4
+      },
+      {
+        "configuration": "2BHK",
+        "median": 34000,
+        "p25": 25500,
+        "p75": 34500,
+        "listings": 3
+      }
+    ],
+    "Electronic City": [
+      {
+        "configuration": "1RK",
+        "median": 7000,
+        "p25": 7000,
+        "p75": 9000,
+        "listings": 13
+      },
+      {
+        "configuration": "1BHK",
+        "median": 10000,
+        "p25": 9000,
+        "p75": 13000,
+        "listings": 68
+      },
+      {
+        "configuration": "2BHK",
+        "median": 22000,
+        "p25": 17000,
+        "p75": 30000,
+        "listings": 53
+      },
+      {
+        "configuration": "3BHK",
+        "median": 40000,
+        "p25": 36500,
+        "p75": 50000,
+        "listings": 31
+      },
+      {
+        "configuration": "4BHK",
+        "median": 55000,
+        "p25": 48500,
+        "p75": 107500,
+        "listings": 4
+      }
+    ],
+    "EPIP Zone": [
+      {
+        "configuration": "3BHK",
+        "median": 80000,
+        "p25": 73500,
+        "p75": 127500,
+        "listings": 3
+      },
+      {
+        "configuration": "4BHK",
+        "median": 300000,
+        "p25": 262500,
+        "p75": 325000,
+        "listings": 3
+      }
+    ],
+    "Green Glen Layout": [
+      {
+        "configuration": "3BHK",
+        "median": 75000,
+        "p25": 70000,
+        "p75": 107500,
+        "listings": 3
+      }
+    ],
+    "Halasuru": [
+      {
+        "configuration": "1BHK",
+        "median": 12000,
+        "p25": 10500,
+        "p75": 12000,
+        "listings": 5
+      },
+      {
+        "configuration": "2BHK",
+        "median": 21500,
+        "p25": 17750,
+        "p75": 35000,
+        "listings": 4
+      }
+    ],
+    "Haralur": [
+      {
+        "configuration": "3BHK",
+        "median": 69000,
+        "p25": 68500,
+        "p75": 72000,
+        "listings": 3
+      }
+    ],
+    "Hebbal": [
+      {
+        "configuration": "1RK",
+        "median": 5000,
+        "p25": 5000,
+        "p75": 6750,
+        "listings": 15
+      },
+      {
+        "configuration": "1BHK",
+        "median": 10000,
+        "p25": 7999,
+        "p75": 13500,
+        "listings": 39
+      },
+      {
+        "configuration": "2BHK",
+        "median": 18000,
+        "p25": 15000,
+        "p75": 25000,
+        "listings": 53
+      },
+      {
+        "configuration": "3BHK",
+        "median": 62000,
+        "p25": 45000,
+        "p75": 80000,
+        "listings": 41
+      },
+      {
+        "configuration": "4BHK",
+        "median": 217500,
+        "p25": 152500,
+        "p75": 337500,
+        "listings": 10
+      }
+    ],
+    "HSR Layout": [
+      {
+        "configuration": "3BHK",
+        "median": 80000,
+        "p25": 80000,
+        "p75": 83000,
+        "listings": 5
+      }
+    ],
+    "Indiranagar": [
+      {
+        "configuration": "1RK",
+        "median": 12250,
+        "p25": 10750,
+        "p75": 16475,
+        "listings": 20
+      },
+      {
+        "configuration": "1BHK",
+        "median": 19000,
+        "p25": 15000,
+        "p75": 25000,
+        "listings": 36
+      },
+      {
+        "configuration": "2BHK",
+        "median": 35500,
+        "p25": 24500,
+        "p75": 55000,
+        "listings": 34
+      },
+      {
+        "configuration": "3BHK",
+        "median": 102000,
+        "p25": 63750,
+        "p75": 133750,
+        "listings": 8
+      },
+      {
+        "configuration": "4BHK",
+        "median": 160000,
+        "p25": 108750,
+        "p75": 200000,
+        "listings": 10
+      }
+    ],
+    "JP Nagar": [
+      {
+        "configuration": "3BHK",
+        "median": 102500,
+        "p25": 71500,
+        "p75": 120000,
+        "listings": 8
+      }
+    ],
+    "Kanaka Nagar": [
+      {
+        "configuration": "1BHK",
+        "median": 10000,
+        "p25": 9250,
+        "p75": 10500,
+        "listings": 3
+      },
+      {
+        "configuration": "2BHK",
+        "median": 17250,
+        "p25": 16000,
+        "p75": 23375,
+        "listings": 6
+      },
+      {
+        "configuration": "3BHK",
+        "median": 30250,
+        "p25": 30000,
+        "p75": 33875,
+        "listings": 6
+      }
+    ],
+    "Kasavanahalli": [
+      {
+        "configuration": "2BHK",
+        "median": 25000,
+        "p25": 23000,
+        "p75": 34000,
+        "listings": 4
+      }
+    ],
+    "Koramangala": [
+      {
+        "configuration": "3BHK",
+        "median": 140000,
+        "p25": 107500,
+        "p75": 205000,
+        "listings": 12
+      },
+      {
+        "configuration": "4BHK",
+        "median": 155000,
+        "p25": 152500,
+        "p75": 215000,
+        "listings": 3
+      }
+    ],
+    "Kundalahalli": [
+      {
+        "configuration": "2BHK",
+        "median": 45000,
+        "p25": 41000,
+        "p75": 57500,
+        "listings": 11
+      },
+      {
+        "configuration": "3BHK",
+        "median": 69000,
+        "p25": 65750,
+        "p75": 70000,
+        "listings": 6
+      }
+    ],
+    "Manorayanapalya": [
+      {
+        "configuration": "1BHK",
+        "median": 15000,
+        "p25": 10750,
+        "p75": 15000,
+        "listings": 3
+      },
+      {
+        "configuration": "2BHK",
+        "median": 21000,
+        "p25": 17750,
+        "p75": 29500,
+        "listings": 6
+      }
+    ],
+    "Marathahalli": [
+      {
+        "configuration": "1RK",
+        "median": 10250,
+        "p25": 8375,
+        "p75": 13000,
+        "listings": 20
+      },
+      {
+        "configuration": "1BHK",
+        "median": 15000,
+        "p25": 14000,
+        "p75": 17750,
+        "listings": 66
+      },
+      {
+        "configuration": "2BHK",
+        "median": 25000,
+        "p25": 23000,
+        "p75": 39000,
+        "listings": 59
+      },
+      {
+        "configuration": "3BHK",
+        "median": 62000,
+        "p25": 48000,
+        "p75": 76500,
+        "listings": 23
+      },
+      {
+        "configuration": "4BHK",
+        "median": 130000,
+        "p25": 56000,
+        "p75": 140000,
+        "listings": 7
+      }
+    ],
+    "Munnekollal": [
+      {
+        "configuration": "1BHK",
+        "median": 19000,
+        "p25": 17000,
+        "p75": 25000,
+        "listings": 5
+      }
+    ],
+    "RT Nagar": [
+      {
+        "configuration": "1RK",
+        "median": 7500,
+        "p25": 7000,
+        "p75": 7500,
+        "listings": 5
+      },
+      {
+        "configuration": "1BHK",
+        "median": 9500,
+        "p25": 6750,
+        "p75": 11025,
+        "listings": 16
+      },
+      {
+        "configuration": "2BHK",
+        "median": 16500,
+        "p25": 13000,
+        "p75": 23500,
+        "listings": 23
+      },
+      {
+        "configuration": "3BHK",
+        "median": 25000,
+        "p25": 20000,
+        "p75": 30000,
+        "listings": 7
+      },
+      {
+        "configuration": "4BHK",
+        "median": 55000,
+        "p25": 46500,
+        "p75": 57500,
+        "listings": 3
+      }
+    ],
+    "Sarjapur Road": [
+      {
+        "configuration": "2BHK",
+        "median": 45000,
+        "p25": 42525,
+        "p75": 49000,
+        "listings": 12
+      },
+      {
+        "configuration": "3BHK",
+        "median": 65000,
+        "p25": 60000,
+        "p75": 74250,
+        "listings": 28
+      },
+      {
+        "configuration": "4BHK",
+        "median": 98000,
+        "p25": 97000,
+        "p75": 115950,
+        "listings": 3
+      }
+    ],
+    "Sultan Palya": [
+      {
+        "configuration": "1RK",
+        "median": 6000,
+        "p25": 6000,
+        "p75": 9000,
+        "listings": 3
+      },
+      {
+        "configuration": "1BHK",
+        "median": 10000,
+        "p25": 8750,
+        "p75": 11000,
+        "listings": 3
+      },
+      {
+        "configuration": "2BHK",
+        "median": 19000,
+        "p25": 14250,
+        "p75": 22750,
+        "listings": 8
+      },
+      {
+        "configuration": "3BHK",
+        "median": 40000,
+        "p25": 33000,
+        "p75": 47500,
+        "listings": 3
+      }
+    ],
+    "Varthur": [
+      {
+        "configuration": "2BHK",
+        "median": 48000,
+        "p25": 40000,
+        "p75": 50000,
+        "listings": 5
+      },
+      {
+        "configuration": "3BHK",
+        "median": 50000,
+        "p25": 50000,
+        "p75": 63000,
+        "listings": 5
+      }
+    ],
+    "Whitefield": [
+      {
+        "configuration": "2BHK",
+        "median": 55000,
+        "p25": 48000,
+        "p75": 66250,
+        "listings": 16
+      },
+      {
+        "configuration": "3BHK",
+        "median": 90000,
+        "p25": 70000,
+        "p75": 100000,
+        "listings": 32
+      },
+      {
+        "configuration": "4BHK",
+        "median": 155000,
+        "p25": 120000,
+        "p75": 250000,
+        "listings": 13
+      }
+    ],
+    "Yelahanka": [
+      {
+        "configuration": "2BHK",
+        "median": 36000,
+        "p25": 33000,
+        "p75": 43500,
+        "listings": 6
+      },
+      {
+        "configuration": "3BHK",
+        "median": 60000,
+        "p25": 55000,
+        "p75": 68000,
+        "listings": 13
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+.pdf-version-compare {
+    max-width: 1180px;
+    margin-inline: auto;
+}
+
+.pdf-compare-files,
+.pdf-compare-previews {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pdf-compare-previews[hidden] {
+    display: none;
+}
+
+.pdf-compare-file {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 6px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.pdf-compare-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-block: 12px;
+}
+
+.pdf-compare-actions select {
+    max-width: 100%;
+    min-width: 0;
+    padding: 6px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    color: #374151;
+    background: #fff;
+}
+
+.pdf-compare-results {
+    margin-top: 20px;
+}
+
+.pdf-compare-results h3,
+.pdf-compare-preview h4 {
+    margin: 0 0 8px;
+}
+
+.pdf-compare-summary {
+    margin-block: 8px 12px;
+}
+
+.pdf-compare-preview {
+    min-width: 0;
+}
+
+.pdf-compare-page {
+    position: relative;
+    box-shadow: 0 0 0 1px #cbd5e1;
+}
+
+.pdf-compare-page canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.pdf-compare-page .pdf-compare-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.pdf-compare-page .pdf-compare-overlay[hidden] {
+    display: none;
+}
+
+.pdf-compare-empty {
+    padding: 12px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+}
+
+.pdf-compare-error {
+    color: #a72929;
+}
+
+.pdf-compare-offline {
+    margin-top: 18px;
+}
+
+.pdf-version-compare button:disabled {
+    opacity: .55;
+    cursor: default;
+    transform: none;
+}
+
+@media (max-width: 600px) {
+    .pdf-compare-files,
+    .pdf-compare-previews {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

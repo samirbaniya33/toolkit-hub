@@ -1,0 +1,53 @@
+.angle-meter {
+    max-width: 480px;
+    margin-inline: auto;
+}
+
+.angle-meter-readout {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 22px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.angle-meter-value {
+    font-size: clamp(2.75rem, 12vw, 5rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+.angle-meter-label {
+    font-size: .9rem;
+}
+
+.angle-meter-readout meter {
+    width: min(100%, 220px);
+    margin-block: 8px 2px;
+}
+
+.angle-meter .angle-meter-action {
+    display: block;
+    min-width: 130px;
+    margin: 14px auto 0;
+}
+
+.angle-meter .angle-meter-action:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+.angle-meter > p {
+    text-align: center;
+}
+
+.angle-meter-error {
+    color: #a72929;
+}
+
+.angle-meter-offline {
+    margin-top: 18px;
+}

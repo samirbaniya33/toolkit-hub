@@ -1,0 +1,63 @@
+.duplicate-file-finder {
+    max-width: 850px;
+    margin-inline: auto;
+}
+
+.duplicate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.duplicate-file-finder button:disabled {
+    cursor: default;
+    opacity: .55;
+}
+
+.duplicate-progress progress {
+    width: min(100%, 340px);
+    accent-color: #4b5563;
+}
+
+.duplicate-results {
+    margin-top: 20px;
+}
+
+.duplicate-results h3 {
+    margin-bottom: 6px;
+}
+
+.duplicate-results p {
+    margin-block: 6px 12px;
+}
+
+.duplicate-group {
+    margin-block: 10px;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+}
+
+.duplicate-group summary,
+.duplicate-skipped summary {
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.duplicate-group summary span:last-child {
+    display: block;
+    margin-top: 4px;
+    font-size: .875rem;
+}
+
+.duplicate-group ul,
+.duplicate-skipped ul {
+    margin-block: 8px 0;
+    padding-inline-start: 24px;
+    overflow-wrap: anywhere;
+}
+
+.duplicate-offline {
+    margin-top: 18px;
+}
