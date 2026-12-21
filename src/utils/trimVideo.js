@@ -5,6 +5,12 @@ export function getVideoExportType() {
     .find((type) => MediaRecorder.isTypeSupported(type)) || '';
 }
 
+export function getAudioExportType() {
+  if (!window.MediaRecorder || !window.AudioContext) return '';
+  return ['audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4', 'audio/webm']
+    .find((type) => MediaRecorder.isTypeSupported(type)) || '';
+}
+
 function waitForVideo(video, event, signal, update) {
   return new Promise((resolve, reject) => {
     const timeout = setTimeout(() => finish(new Error('The video took too long to load or seek.')), 15000);
@@ -33,7 +39,7 @@ function waitForVideo(video, event, signal, update) {
   });
 }
 
-function recordClip(video, canvas, context, recorder, { start, end, signal, onProgress }) {
+function recordClip(video, drawFrame, recorder, { start, end, signal, onProgress, rate }) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let frame;
@@ -79,7 +85,7 @@ function recordClip(video, canvas, context, recorder, { start, end, signal, onPr
         return;
       }
 
-      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      drawFrame?.();
       onProgress(Math.max(0, (video.currentTime - start) / (end - start)));
       frame = requestAnimationFrame(draw);
     }
@@ -103,13 +109,13 @@ function recordClip(video, canvas, context, recorder, { start, end, signal, onPr
     };
     recorder.onerror = fail;
     recorder.onstop = () => {
-      finish(chunks.length ? null : new Error('The browser produced an empty video.'));
+      finish(chunks.length ? null : new Error('The browser produced an empty clip.'));
     };
-    timeout = setTimeout(fail, (end - start + 15) * 1000);
+    timeout = setTimeout(fail, ((end - start) / rate + 15) * 1000);
 
     try {
       recorder.start();
-      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      drawFrame?.();
       video.play().then(() => {
         if (!signal.aborted && recorder.state === 'recording') frame = requestAnimationFrame(draw);
       }, fail);
@@ -119,7 +125,7 @@ function recordClip(video, canvas, context, recorder, { start, end, signal, onPr
   });
 }
 
-export async function trimVideo({ url, mimeType, start, end, onProgress, signal }) {
+export async function trimVideo({ url, mimeType, start, end, onProgress, signal, rate = 1, audioOnly = false }) {
   const video = document.createElement('video');
   video.playsInline = true;
   video.preload = 'auto';
@@ -136,19 +142,27 @@ export async function trimVideo({ url, mimeType, start, end, onProgress, signal 
     }
     signal.throwIfAborted();
 
-    const canvas = document.createElement('canvas');
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    const context = canvas.getContext('2d');
-    if (!context || !canvas.width || !canvas.height) throw new Error('No video track was available for export.');
-
-    stream = canvas.captureStream(30);
+    if (audioOnly && video.audioTracks?.length === 0) throw new Error('This video has no audio track.');
+    video.playbackRate = rate;
+    video.preservesPitch = true;
     const outputAudio = audio.createMediaStreamDestination();
     audio.createMediaElementSource(video).connect(outputAudio);
-    outputAudio.stream.getAudioTracks().forEach((track) => stream.addTrack(track));
+    stream = outputAudio.stream;
+
+    let drawFrame;
+    if (!audioOnly) {
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const context = canvas.getContext('2d');
+      if (!context || !canvas.width || !canvas.height) throw new Error('No video track was available for export.');
+      stream = canvas.captureStream(30);
+      outputAudio.stream.getAudioTracks().forEach((track) => stream.addTrack(track));
+      drawFrame = () => context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    }
     const recorder = new MediaRecorder(stream, { mimeType });
 
-    return await recordClip(video, canvas, context, recorder, { start, end, signal, onProgress });
+    return await recordClip(video, drawFrame, recorder, { start, end, signal, onProgress, rate });
   } finally {
     video.pause();
     video.removeAttribute('src');

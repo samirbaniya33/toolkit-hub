@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { PDFDocument } from 'pdf-lib';
+import SampleFilesButton from './SampleFilesButton';
 import './PhotoEditor.css'; // Reusing style
 
 const PdfTools = () => {
@@ -10,13 +11,13 @@ const PdfTools = () => {
     const [processing, setProcessing] = useState(false);
 
     // --- Merge Logic ---
-    const handleMergeUpload = (e) => {
-        const newFiles = Array.from(e.target.files).map(file => ({
+    const addMergeFiles = (items) => {
+        const newFiles = Array.from(items).map(file => ({
             id: Date.now() + Math.random(),
             file,
             name: file.name
         }));
-        setFiles([...files, ...newFiles]);
+        setFiles((current) => [...current, ...newFiles]);
     };
 
     const moveFile = (index, direction) => {
@@ -170,8 +171,10 @@ const PdfTools = () => {
                     {mode === 'merge' && (
                         <div>
                             <div className="file-upload-area" style={{ border: '2px dashed #d1d5db', padding: '20px', textAlign: 'center', marginBottom: '20px' }}>
-                                <input type="file" accept=".pdf" multiple onChange={handleMergeUpload} style={{ display: 'none' }} id="merge-upload" />
+                                <input type="file" accept=".pdf" multiple onChange={(event) => addMergeFiles(event.target.files)} style={{ display: 'none' }} id="merge-upload" />
                                 <label htmlFor="merge-upload" className="btn-secondary" style={{ cursor: 'pointer' }}>+ Add PDF Files</label>
+                                {!files.length && <SampleFilesButton formats={['pdf', 'pdfAppendix']} onLoad={addMergeFiles}
+                                    label="Try sample PDFs" className="btn-secondary" />}
                             </div>
 
                             {files.length > 0 && (
@@ -248,6 +251,11 @@ const PdfTools = () => {
                                 )}
                             </div>
 
+                            {!splitFile && <SampleFilesButton formats={['pdf']} className="btn-secondary" onLoad={([file]) => {
+                                setSplitFile(file);
+                                setSplitRange('2');
+                            }} />}
+
                             {splitFile && (
                                 <div className="control-group">
                                     <label style={{ color: '#374151', marginBottom: '5px', display: 'block' }}>Pages to Extract (e.g. "1-3, 5, 8-10")</label>
@@ -258,7 +266,7 @@ const PdfTools = () => {
                                         placeholder="1, 3-5, 8"
                                         style={{ width: '100%', padding: '10px', background: '#f9fafb', border: '1px solid #e5e7eb', color: '#374151', borderRadius: '4px' }}
                                     />
-                                    <p style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: '5px' }}>Leave blank to extract ALL pages as single file (duplication) or enter specific ranges.</p>
+                                    <p style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: '5px' }}>Enter page numbers or ranges to save the selected pages in one PDF.</p>
                                 </div>
                             )}
 

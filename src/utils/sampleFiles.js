@@ -1,196 +1,52 @@
-import { downloadFile } from './converters';
-
-// Generate sample TXT file
-export const generateSampleTXT = () => {
-  const content = `Sample Text Document
-
-This is a sample text file for testing the document converter.
-
-You can convert this to:
-- PDF format
-- And other formats
-
-Feel free to edit this content and test the conversion!
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`;
-
-  const blob = new Blob([content], { type: 'text/plain' });
-  downloadFile(blob, 'sample.txt');
+const textSamples = {
+  txt: ['text/plain', 'Workshop plan\n\nBring a notebook and a pen.\nCheck that the room has 12 seats.\n'],
+  html: ['text/html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Workshop plan</title><h1>Workshop plan</h1><p>Bring a <strong>notebook</strong> and a pen.</p><ul><li>Check the room.</li><li>Share the notes.</li></ul></html>'],
+  md: ['text/markdown', '# Workshop plan\n\nBring a **notebook** and a pen.\n\n- Check the room.\n- Share the notes.\n'],
+  csv: ['text/csv', 'Item,Quantity\nNotebooks,4\nPens,8\n'],
+  json: ['application/json', '[\n  { "item": "Notebooks", "quantity": 4 },\n  { "item": "Pens", "quantity": 8 }\n]\n'],
+  yaml: ['application/yaml', 'workshop: Room setup\nsupplies:\n  - item: Notebooks\n    quantity: 4\n  - item: Pens\n    quantity: 8\n'],
+  xml: ['application/xml', '<?xml version="1.0" encoding="UTF-8"?>\n<workshop><item quantity="4">Notebooks</item><item quantity="8">Pens</item></workshop>\n'],
+  svg: ['image/svg+xml', '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160"><rect width="240" height="160" rx="16" fill="#183658"/><circle cx="86" cy="80" r="40" fill="#f9b44e"/><path d="m127 113 31-62 31 62z" fill="#64d8c4"/></svg>'],
 };
 
-// Generate sample HTML file
-export const generateSampleHTML = () => {
-  const content = `<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Sample HTML Document</title>
-</head>
-<body>
-    <h1>Sample HTML Document</h1>
-    <p>This is a sample HTML file for testing the document converter.</p>
-
-    <h2>Features</h2>
-    <ul>
-        <li>Convert to PDF</li>
-        <li>Convert to Markdown</li>
-        <li>Convert to Plain Text</li>
-    </ul>
-
-    <h2>About</h2>
-    <p><strong>Bold text</strong> and <em>italic text</em> are supported.</p>
-    <p>You can also include <a href="#">links</a> and other HTML elements.</p>
-
-    <blockquote>
-        This is a sample blockquote to demonstrate HTML conversion.
-    </blockquote>
-</body>
-</html>`;
-
-  const blob = new Blob([content], { type: 'text/html' });
-  downloadFile(blob, 'sample.html');
+const bundledSamples = {
+  pdf: ['sample.pdf', 'application/pdf'],
+  pdfAppendix: ['appendix.pdf', 'application/pdf'],
+  docx: ['sample.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+  pptx: ['sample.pptx', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'],
+  odt: ['sample.odt', 'application/vnd.oasis.opendocument.text'],
+  ods: ['sample.ods', 'application/vnd.oasis.opendocument.spreadsheet'],
+  xlsx: ['sample.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],
+  xls: ['sample.xls', 'application/vnd.ms-excel'],
+  heic: ['sample.heic', 'image/heic'],
+  avif: ['sample.avif', 'image/avif'],
+  tiff: ['sample.tiff', 'image/tiff'],
+  bmp: ['sample.bmp', 'image/bmp'],
+  gif: ['sample.gif', 'image/gif'],
+  webp: ['sample.webp', 'image/webp'],
+  jpeg: ['sample.jpg', 'image/jpeg'],
+  png: ['sample.png', 'image/png'],
+  video: ['sample.mp4', 'video/mp4'],
 };
 
-// Generate sample Markdown file
-export const generateSampleMarkdown = () => {
-  const content = `# Sample Markdown Document
+const aliases = { jpg: 'jpeg', image: 'png' };
 
-This is a sample Markdown file for testing the document converter.
-
-## Features
-
-You can convert this to:
-- HTML format
-- PDF format
-- Plain text
-
-## Formatting Examples
-
-**Bold text** and *italic text* are supported.
-
-### Code Example
-
-\`\`\`javascript
-function hello() {
-    console.log("Hello, World!");
+export function hasSampleFile(format) {
+  const key = aliases[format] ?? format;
+  return Object.hasOwn(textSamples, key) || Object.hasOwn(bundledSamples, key);
 }
-\`\`\`
 
-### Lists
+export async function loadSampleFile(format, signal) {
+  const key = aliases[format] ?? format;
+  if (Object.hasOwn(textSamples, key)) {
+    const [type, content] = textSamples[key];
+    return new File([content], `sample.${key}`, { type });
+  }
 
-1. First item
-2. Second item
-3. Third item
-
-### Links
-
-[Visit our website](https://example.com)
-
-### Blockquote
-
-> This is a sample blockquote to demonstrate Markdown conversion.
-
----
-
-**Note:** Feel free to edit this content and test the conversion!`;
-
-  const blob = new Blob([content], { type: 'text/markdown' });
-  downloadFile(blob, 'sample.md');
-};
-
-// Generate sample CSV file
-export const generateSampleCSV = () => {
-  const content = `Name,Email,Age,City,Country
-John Doe,john@example.com,30,New York,USA
-Jane Smith,jane@example.com,25,London,UK
-Bob Johnson,bob@example.com,35,Toronto,Canada
-Alice Brown,alice@example.com,28,Sydney,Australia
-Charlie Wilson,charlie@example.com,32,Berlin,Germany`;
-
-  const blob = new Blob([content], { type: 'text/csv' });
-  downloadFile(blob, 'sample.csv');
-};
-
-// Generate sample JSON file
-export const generateSampleJSON = () => {
-  const data = [
-    {
-      "id": 1,
-      "name": "John Doe",
-      "email": "john@example.com",
-      "age": 30,
-      "city": "New York",
-      "country": "USA"
-    },
-    {
-      "id": 2,
-      "name": "Jane Smith",
-      "email": "jane@example.com",
-      "age": 25,
-      "city": "London",
-      "country": "UK"
-    },
-    {
-      "id": 3,
-      "name": "Bob Johnson",
-      "email": "bob@example.com",
-      "age": 35,
-      "city": "Toronto",
-      "country": "Canada"
-    },
-    {
-      "id": 4,
-      "name": "Alice Brown",
-      "email": "alice@example.com",
-      "age": 28,
-      "city": "Sydney",
-      "country": "Australia"
-    }
-  ];
-
-  const content = JSON.stringify(data, null, 2);
-  const blob = new Blob([content], { type: 'application/json' });
-  downloadFile(blob, 'sample.json');
-};
-
-// Generate sample Excel file
-export const generateSampleExcel = async () => {
-  // We'll use the xlsx library to create a real Excel file
-  const XLSX = await import('xlsx');
-
-  const data = [
-    ["Name", "Email", "Age", "City", "Country"],
-    ["John Doe", "john@example.com", 30, "New York", "USA"],
-    ["Jane Smith", "jane@example.com", 25, "London", "UK"],
-    ["Bob Johnson", "bob@example.com", 35, "Toronto", "Canada"],
-    ["Alice Brown", "alice@example.com", 28, "Sydney", "Australia"],
-    ["Charlie Wilson", "charlie@example.com", 32, "Berlin", "Germany"]
-  ];
-
-  const worksheet = XLSX.utils.aoa_to_sheet(data);
-  const workbook = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(workbook, worksheet, "Sample Data");
-
-  const excelBuffer = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
-  const blob = new Blob([excelBuffer], {
-    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-  });
-  downloadFile(blob, 'sample.xlsx');
-};
-
-// Map file types to their sample generators
-export const sampleFileGenerators = {
-  'txt': generateSampleTXT,
-  'html': generateSampleHTML,
-  'md': generateSampleMarkdown,
-  'csv': generateSampleCSV,
-  'json': generateSampleJSON,
-  'xlsx': generateSampleExcel,
-  'xls': generateSampleExcel
-};
-
-// Get sample file generator for a specific file type
-export const getSampleGenerator = (fileType) => {
-  return sampleFileGenerators[fileType] || null;
-};
+  const [filename, type] = bundledSamples[key];
+  const response = await fetch(`${import.meta.env.BASE_URL}samples/${filename}`, { signal });
+  if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
+    throw new Error('The sample file could not be loaded.');
+  }
+  return new File([await response.blob()], filename, { type });
+}

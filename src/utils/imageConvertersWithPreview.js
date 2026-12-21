@@ -1,4 +1,5 @@
 import jsPDF from 'jspdf';
+import { extraImagePreviews } from './extraImageConversionMap';
 
 // Helper function to load image from file
 const loadImage = (file) => {
@@ -399,6 +400,7 @@ export const gifToWebpWithPreview = async (file, quality = 0.9) => {
 
 // Export map for easy access (following the pattern from convertersWithPreview.js)
 export const imageConvertersWithPreview = {
+  ...extraImagePreviews,
   'image-compress': compressImageToSizeWithPreview,
   'png-jpeg': pngToJpegWithPreview,
   'png-webp': pngToWebpWithPreview,

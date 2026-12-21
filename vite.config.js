@@ -6,4 +6,7 @@ import { internetSpeedEndpoint } from './scripts/vite-internet-speed'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), pdfAssets(), internetSpeedEndpoint()],
+  optimizeDeps: {
+    include: ['libheif-js/wasm-bundle.js', 'utif', 'gifuct-js', 'mediabunny'],
+  },
 })

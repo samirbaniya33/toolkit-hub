@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { getVideoExportType, trimVideo } from '../utils/trimVideo';
+import { getAudioExportType, getVideoExportType, trimVideo } from '../utils/trimVideo';
+import SampleFilesButton from './SampleFilesButton';
 import './PhotoEditor.css';
 import './VideoEditor.css';
 
@@ -34,8 +35,9 @@ function TrimPoint({ label, value, min, max, onChange, disabled }) {
   );
 }
 
-function VideoTrimWorkspace({ source, mimeType }) {
+function VideoTrimWorkspace({ source, mimeType, audioType }) {
   const [range, setRange] = useState(null);
+  const [rate, setRate] = useState(1);
   const [progress, setProgress] = useState(null);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
@@ -106,6 +108,7 @@ function VideoTrimWorkspace({ source, mimeType }) {
 
   function previewSelection() {
     const video = videoRef.current;
+    video.playbackRate = rate;
     video.currentTime = range.start;
     previewEndRef.current = range.end;
     video.play().catch((playError) => {
@@ -113,7 +116,7 @@ function VideoTrimWorkspace({ source, mimeType }) {
     });
   }
 
-  async function exportSelection() {
+  async function exportSelection(audioOnly = false) {
     if (exportRef.current) return;
 
     const controller = new AbortController();
@@ -127,7 +130,9 @@ function VideoTrimWorkspace({ source, mimeType }) {
     try {
       const blob = await trimVideo({
         url: video.currentSrc,
-        mimeType,
+        mimeType: audioOnly ? audioType : mimeType,
+        rate,
+        audioOnly,
         start: range.start,
         end: range.end,
         signal: controller.signal,
@@ -137,8 +142,10 @@ function VideoTrimWorkspace({ source, mimeType }) {
 
       const url = URL.createObjectURL(blob);
       resultUrlRef.current = url;
-      const extension = blob.type.startsWith('video/mp4') ? 'mp4' : 'webm';
-      setResult({ url, filename: source.filename.replace(/\.[^.]+$/, '') + '-trimmed.' + extension });
+      const extension = blob.type.includes('/mp4') ? (audioOnly ? 'm4a' : 'mp4')
+        : blob.type.includes('/ogg') ? 'ogg' : 'webm';
+      const suffix = audioOnly ? '-audio' : '-trimmed';
+      setResult({ url, audioOnly, filename: source.filename.replace(/\.[^.]+$/, '') + suffix + '.' + extension });
     } catch (exportError) {
       if (!controller.signal.aborted) setError(exportError.message || 'The clip could not be exported.');
     } finally {
@@ -185,7 +192,22 @@ function VideoTrimWorkspace({ source, mimeType }) {
             <TrimPoint label="End" value={range.end} min={Math.min(range.duration, range.start + minLength)} max={range.duration}
               disabled={exporting} onChange={(value) => setPoint('end', value)} />
           </div>
-          <p>Selected clip is {(range.end - range.start).toFixed(2)} seconds.</p>
+          <div className="video-trim-actions">
+            <label>
+              Playback and export speed{' '}
+              <select value={rate} disabled={exporting} onChange={(event) => {
+                const speed = Number(event.target.value);
+                videoRef.current.defaultPlaybackRate = speed;
+                videoRef.current.playbackRate = speed;
+                setRate(speed);
+                setError('');
+                clearResult();
+              }}>
+                {[0.5, 0.75, 1, 1.25, 1.5, 2].map((speed) => <option key={speed} value={speed}>{speed}×</option>)}
+              </select>
+            </label>
+          </div>
+          <p>Output duration · {((range.end - range.start) / rate).toFixed(2)} seconds</p>
           <div className="video-trim-actions">
             <button type="button" className="btn-secondary" disabled={exporting} onClick={previewSelection}>
               Play selection
@@ -195,18 +217,23 @@ function VideoTrimWorkspace({ source, mimeType }) {
                 Cancel export
               </button>
             ) : (
-              <button type="button" className="btn-apply" disabled={!mimeType} onClick={exportSelection}>
-                {mimeType ? 'Export ' + (mimeType.startsWith('video/mp4') ? 'MP4' : 'WebM') : 'Export clip'}
-              </button>
+              <>
+                <button type="button" className="btn-apply" disabled={!mimeType} onClick={() => exportSelection()}>
+                  {mimeType ? 'Export ' + (mimeType.startsWith('video/mp4') ? 'MP4' : 'WebM') : 'Export clip'}
+                </button>
+                <button type="button" className="btn-secondary" disabled={!audioType} onClick={() => exportSelection(true)}>
+                  Extract audio
+                </button>
+              </>
             )}
-            {result && <a className="btn-download" href={result.url} download={result.filename}>Download clip</a>}
+            {result && <a className="btn-download" href={result.url} download={result.filename}>{result.audioOnly ? 'Download audio' : 'Download clip'}</a>}
           </div>
         </>
       )}
       {!range && !error && <p role="status">Loading video…</p>}
       {exporting && (
         <div className="video-trim-progress">
-          <p role="status">Exporting clip in real time. Keep this tab active.</p>
+          <p role="status">Exporting at the selected speed. Keep this tab active.</p>
           <progress value={progress} max="100" aria-label="Export progress" />
         </div>
       )}
@@ -220,28 +247,34 @@ export default function VideoEditor({ initialVideo }) {
   const [sourceVersion, setSourceVersion] = useState(0);
   const fileInputRef = useRef(null);
   const mimeType = getVideoExportType();
+  const audioType = getAudioExportType();
+
+  function loadVideo(file) {
+    setSource({ blob: file, filename: file.name });
+    setSourceVersion((version) => version + 1);
+  }
 
   return (
     <div className="photo-editor video-editor">
       <div className="editor-header">
         <h2>Video Editor</h2>
-        <p>Trim a video, preview your selection, and export a clip directly in your browser.</p>
+        <p>Trim a video, change its speed, or extract audio directly in your browser.</p>
       </div>
       <input ref={fileInputRef} type="file" accept="video/*,.mkv,.mov" hidden
         onChange={(event) => {
           const [file] = event.target.files;
-          if (file) {
-            setSource({ blob: file, filename: file.name });
-            setSourceVersion((version) => version + 1);
-          }
+          if (file) loadVideo(file);
           event.target.value = '';
         }} />
       <div className={source ? 'top-actions' : 'upload-area'}>
         <button type="button" className={source ? 'btn-secondary' : 'btn-apply'}
           onClick={() => fileInputRef.current.click()}>{source ? 'Choose another video' : 'Choose video'}</button>
+        {!source && <SampleFilesButton className="btn-secondary" formats={['video']}
+          label="Try sample video" onLoad={([file]) => loadVideo(file)} />}
       </div>
       {!mimeType && <p role="status">Video export is unavailable in this browser.</p>}
-      {source && <VideoTrimWorkspace key={sourceVersion} source={source} mimeType={mimeType} />}
+      {!audioType && <p role="status">Audio extraction is unavailable in this browser.</p>}
+      {source && <VideoTrimWorkspace key={sourceVersion} source={source} mimeType={mimeType} audioType={audioType} />}
     </div>
   );
 }

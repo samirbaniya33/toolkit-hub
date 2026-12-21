@@ -1,3 +1,4 @@
+import DOMPurify from 'dompurify';
 import { marked } from 'marked';
 import Papa from 'papaparse';
 
@@ -6,6 +7,8 @@ const stripBom = (text) => (text && text.charCodeAt(0) === 0xFEFF ? text.slice(1
 // Preview generators for different file types
 export const generatePreview = async (file, fileType) => {
   switch (fileType) {
+    case 'yaml':
+    case 'xml':
     case 'txt':
       return await previewTXT(file);
     case 'html':
@@ -20,7 +23,18 @@ export const generatePreview = async (file, fileType) => {
       return await previewPDF(file);
     case 'xlsx':
     case 'xls':
+    case 'ods':
       return await previewExcel(file);
+    case 'docx':
+    case 'odt':
+    case 'pptx':
+      return { type: 'info', content: file.name, title: 'Selected document' };
+    case 'heic':
+    case 'tiff':
+      return { type: 'info', content: file.name, title: 'Selected image' };
+    case 'avif':
+    case 'bmp':
+    case 'svg':
     case 'png':
     case 'jpeg':
     case 'jpg':
@@ -56,7 +70,7 @@ const previewHTML = async (file) => {
 // Markdown Preview (render as HTML)
 const previewMarkdown = async (file) => {
   const markdown = await file.text();
-  const html = marked(markdown);
+  const html = DOMPurify.sanitize(await marked(markdown));
   return {
     type: 'markdown',
     rawContent: markdown,
@@ -162,7 +176,7 @@ export const generateOutputPreview = async (content, outputType) => {
         content: content,
         title: 'HTML Preview (Converting to PDF)'
       };
-    case 'pdf':
+    case 'pdf': {
       // PDF blob - create object URL
       const url = URL.createObjectURL(content);
       return {
@@ -170,6 +184,7 @@ export const generateOutputPreview = async (content, outputType) => {
         url: url,
         title: 'PDF Output Preview'
       };
+    }
     case 'html':
       return {
         type: 'html',
@@ -180,9 +195,11 @@ export const generateOutputPreview = async (content, outputType) => {
       return {
         type: 'markdown',
         rawContent: content,
-        htmlContent: marked(content),
+        htmlContent: DOMPurify.sanitize(await marked(content)),
         title: 'Markdown Output Preview'
       };
+    case 'yaml':
+    case 'xml':
     case 'txt':
       return {
         type: 'text',
@@ -204,7 +221,7 @@ export const generateOutputPreview = async (content, outputType) => {
           title: 'Output Preview'
         };
       }
-    case 'csv':
+    case 'csv': {
       const result = Papa.parse(content, {
         header: true,
         skipEmptyLines: true
@@ -216,14 +233,19 @@ export const generateOutputPreview = async (content, outputType) => {
         totalRows: result.data.length,
         title: 'CSV Output Preview'
       };
+    }
+    case 'ods':
     case 'xlsx':
       // Parse the Excel blob and show as table
       return previewExcelBlob(content);
+    case 'mp4':
+    case 'webm':
+      return { type: 'video', url: URL.createObjectURL(content) };
     case 'png':
     case 'jpeg':
     case 'jpg':
     case 'webp':
-    case 'gif':
+    case 'gif': {
       // Image blob - create object URL
       const imageUrl = URL.createObjectURL(content);
       return {
@@ -231,6 +253,7 @@ export const generateOutputPreview = async (content, outputType) => {
         url: imageUrl,
         title: 'Image Output Preview'
       };
+    }
     default:
       return {
         type: 'info',
@@ -260,7 +283,7 @@ const previewExcelBlob = async (blob) => {
       sheetName: workbook.SheetNames[0],
       title: 'Excel Output Preview'
     };
-  } catch (error) {
+  } catch {
     return {
       type: 'info',
       content: 'Excel file generated successfully. Click download to save.',

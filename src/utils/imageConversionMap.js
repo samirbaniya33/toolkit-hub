@@ -1,3 +1,4 @@
+import { extraImageConversionMap } from './extraImageConversionMap';
 // Import converters from imageConverters.js
 import {
   pngToJpeg,
@@ -16,6 +17,7 @@ import {
 
 // Image conversion map following the same pattern as conversionMap.js
 export const imageConversionMap = {
+  ...extraImageConversionMap,
   // Image compression
   'image-compress': {
     label: 'Compress Image (Target Size)',

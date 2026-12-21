@@ -1,4 +1,4 @@
-const tools = ['constitution', 'property-rates', 'document-scanner', 'duplicate-file-finder', 'pdf-redactor', 'pdf-version-compare', 'perpetual-calendar', 'angle-meter'];
+const tools = ['constitution', 'property-rates', 'document-scanner', 'duplicate-file-finder', 'pdf-redactor', 'pdf-version-compare', 'perpetual-calendar', 'angle-meter', 'morse-code'];
 const scope = new URL(self.registration.scope);
 
 self.addEventListener('install', (event) => event.waitUntil(self.skipWaiting()));

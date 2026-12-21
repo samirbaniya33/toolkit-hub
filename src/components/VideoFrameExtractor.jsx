@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
+import SampleFilesButton from './SampleFilesButton';
 import './PhotoEditor.css'; // Reusing styles
 
 const VideoFrameExtractor = () => {
-    const [videoFile, setVideoFile] = useState(null);
     const [videoUrl, setVideoUrl] = useState(null);
     const [capturedFrames, setCapturedFrames] = useState([]);
     const [currentTime, setCurrentTime] = useState(0);
@@ -10,20 +10,23 @@ const VideoFrameExtractor = () => {
     const videoRef = useRef(null);
     const canvasRef = useRef(null);
 
-    const handleFileChange = (event) => {
-        const file = event.target.files[0];
-        if (file) {
-            setVideoFile(file);
-            const url = URL.createObjectURL(file);
-            setVideoUrl(url);
-            setCapturedFrames([]);
-        }
+    useEffect(() => () => {
+        if (videoUrl) URL.revokeObjectURL(videoUrl);
+    }, [videoUrl]);
+
+    const loadVideo = (file) => {
+        if (!file) return;
+        setVideoUrl(URL.createObjectURL(file));
+        setCapturedFrames([]);
+        setCurrentTime(0);
+        setDuration(0);
     };
 
     const captureFrame = () => {
         if (!videoRef.current || !canvasRef.current) return;
 
         const video = videoRef.current;
+        if (video.readyState < 2) return;
         const canvas = canvasRef.current;
         const ctx = canvas.getContext('2d');
 
@@ -98,10 +101,12 @@ const VideoFrameExtractor = () => {
                             <input
                                 type="file"
                                 accept="video/*"
-                                onChange={handleFileChange}
+                                onChange={(event) => loadVideo(event.target.files[0])}
                                 style={{ marginBottom: '10px' }}
                             />
                             <p>Select a video file (MP4, WebM, MOV)</p>
+                            <SampleFilesButton className="btn-secondary" formats={['video']}
+                                label="Try sample video" onLoad={([file]) => loadVideo(file)} />
                         </div>
                     ) : (
                         <div>
@@ -158,7 +163,7 @@ const VideoFrameExtractor = () => {
                                             style={{ border: 'none', background: 'transparent', cursor: 'pointer', fontSize: '1rem' }}
                                             title="Download"
                                         >
-                                            
+                                            Download
                                         </button>
                                     </div>
                                 </div>

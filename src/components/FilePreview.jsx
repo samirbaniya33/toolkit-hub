@@ -87,6 +87,9 @@ const FilePreview = ({ preview, label, headerActions }) => {
           </div>
         );
 
+      case 'video':
+        return <video src={preview.url} controls playsInline style={{ width: '100%' }} aria-label="Converted video" />;
+
       case 'image':
         return (
           <div className="preview-image-container">

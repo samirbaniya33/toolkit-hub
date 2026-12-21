@@ -1,3 +1,5 @@
+import { extraDocumentPreviews } from './extraDocumentConversionMap';
+import { pdfImagePreviews } from './pdfImageConversions';
 import jsPDF from 'jspdf';
 import { marked } from 'marked';
 import TurndownService from 'turndown';
@@ -525,6 +527,8 @@ export const jsonToPdfWithPreview = async (file) => {
 
 // Map of converters with preview
 export const convertersWithPreview = {
+  ...extraDocumentPreviews,
+  ...pdfImagePreviews,
   'txt-pdf': txtToPdfWithPreview,
   'html-pdf': htmlToPdfWithPreview,
   'html-md': htmlToMarkdownWithPreview,

@@ -3,14 +3,16 @@ import { useSettings } from './contexts/SettingsContext';
 import './App.css';
 import { conversionMap } from './utils/conversionMap';
 import { imageConversionMap } from './utils/imageConversionMap';
+import { imagesToPdfTool } from './utils/extraImageConversionMap';
 import { imageConvertersWithPreview } from './utils/imageConvertersWithPreview';
 import { unitConversionMap } from './utils/unitConversionMap';
 import { unitConvertersWithPreview } from './utils/unitConvertersWithPreview';
-import { getSampleGenerator } from './utils/sampleFiles';
+import { hasSampleFile } from './utils/sampleFiles';
 import { generatePreview, generateOutputPreview } from './utils/previewUtils';
 import { convertersWithPreview } from './utils/convertersWithPreview';
 import { downloadFile } from './utils/converters';
 import FilePreview from './components/FilePreview';
+import SampleFilesButton from './components/SampleFilesButton';
 import EnhancedEditor from './components/EnhancedEditor';
 import ConstitutionReader from './components/ConstitutionReader';
 import PropertyRates from './components/PropertyRates';
@@ -20,7 +22,9 @@ import PdfRedactor from './components/PdfRedactor';
 import PdfVersionCompare from './components/PdfVersionCompare';
 import PerpetualCalendar from './components/PerpetualCalendar';
 import AngleMeter from './components/AngleMeter';
+import MorseCodeTools from './components/MorseCodeTools';
 const UnitConverter = lazy(() => import('./components/UnitConverter'));
+const ImagesToPdf = lazy(() => import('./components/ImagesToPdf'));
 const InternetSpeedTest = lazy(() => import('./components/InternetSpeedTest'));
 const LoanEMICalculator = lazy(() => import('./components/LoanEMICalculator'));
 const LoanPrepaymentCalculator = lazy(() => import('./components/LoanPrepaymentCalculator'));
@@ -367,13 +371,15 @@ function App() {
   const [unitInputValue, setUnitInputValue] = useState('');
   const [activeWelcomeSection, setActiveWelcomeSection] = useState(null);
   const [targetSizeKB, setTargetSizeKB] = useState(100);
+  const [svgSize, setSvgSize] = useState({ width: '', height: '' });
+  const [isSampleFile, setIsSampleFile] = useState(false);
 
   // Get image conversions from imageConversionMap
   const imageConversions = Object.entries(imageConversionMap).map(([key, value]) => ({
     key,
     ...value,
     category: getCategoryForImageConversion(value.fromType)
-  }));
+  })).concat(imagesToPdfTool);
 
   // Helper to categorize image conversions
   function getCategoryForImageConversion(fromType) {
@@ -383,6 +389,11 @@ function App() {
       case 'jpg': return 'JPEG Conversions';
       case 'webp': return 'WebP Conversions';
       case 'gif': return 'GIF Conversions';
+      case 'heic': return 'HEIC Conversions';
+      case 'avif': return 'AVIF Conversions';
+      case 'tiff': return 'TIFF Conversions';
+      case 'bmp': return 'BMP Conversions';
+      case 'svg': return 'SVG Conversions';
       default: return 'Image Conversions';
     }
   }
@@ -629,6 +640,7 @@ function App() {
     { key: 'date-difference', label: 'Date Difference Calculator', category: 'Productivity & Shopping', description: 'Duration between two dates' },
     { key: 'perpetual-calendar', label: 'Perpetual Calendar', category: 'Productivity & Shopping', description: 'Find weekdays and print 50- or 100-year charts' },
     { key: 'angle-meter', label: 'Angle Meter', category: 'Productivity & Shopping', description: 'Measure a turn or tilt from any starting position' },
+    { key: 'morse-code', label: 'Morse Code Tools', category: 'Productivity & Shopping', description: 'Translate, listen to and tap Morse code' },
     { key: 'probability-calculator', label: 'Probability Calculator', category: 'Education & Mathematics', description: 'nCr, nPr, probability' },
     { key: 'statistics-calculator', label: 'Statistics Calculator', category: 'Education & Mathematics', description: 'Mean, median, mode, SD, Var' },
     { key: 'gpa-calculator', label: 'GPA / CGPA Calculator', category: 'Education & Mathematics', description: 'Weighted GPA' },
@@ -848,7 +860,7 @@ function App() {
     { key: 'subtitle-shifter', label: 'Subtitle Shifter', category: 'Video Tools', description: 'Sync SRT/VTT files' },
     { key: 'cinematography-tools', label: 'Cinematography Suite', category: 'Video Tools', description: 'Shot list, Lighting, 180 Rule' },
     { key: 'screen-recorder', label: 'Screen Recorder', category: 'Video Tools', description: 'Record a screen, window, or tab' },
-    { key: 'video-editor', label: 'Trim Video', category: 'Video Editor', description: 'Preview and export a selected clip' },
+    { key: 'video-editor', label: 'Video Editor', category: 'Video Editor', description: 'Trim, change speed and extract audio' },
   ];
 
   // Organize financial calculators by category
@@ -932,7 +944,10 @@ function App() {
 
   // Organize conversions by categories
   const organizeConversionsByCategory = () => {
+    const newDocumentGroups = { DOCX: 'WORD', ODT: 'ODT', ODS: 'ODS', PPTX: 'POWERPOINT', XML: 'XML', YAML: 'YAML' };
+    const additionalGroups = Object.values(newDocumentGroups).flatMap((format) => [`FROM ${format}`, `TO ${format}`]);
     const categoryOrder = [
+      ...additionalGroups,
       'TO PDF',
       'FROM PDF',
       'FROM TXT',
@@ -950,6 +965,7 @@ function App() {
     ];
 
     const categories = {
+      ...Object.fromEntries(additionalGroups.map((group) => [group, []])),
       'TO PDF': [],
       'FROM PDF': [],
       'FROM TXT': [],
@@ -969,6 +985,9 @@ function App() {
     allConversions.forEach((conv) => {
       const fromType = conv.fromType.toUpperCase();
       const toType = conv.toType.toUpperCase();
+
+      if (newDocumentGroups[fromType]) categories[`FROM ${newDocumentGroups[fromType]}`].push(conv);
+      if (newDocumentGroups[toType]) categories[`TO ${newDocumentGroups[toType]}`].push(conv);
 
       // TO PDF
       if (toType === 'PDF') {
@@ -1039,14 +1058,14 @@ function App() {
   const textDocConversions = allConversions.filter((conv) => {
     const from = conv.fromType.toLowerCase();
     const to = conv.toType.toLowerCase();
-    const textTypes = new Set(['txt', 'html', 'md', 'pdf']);
+    const textTypes = new Set(['txt', 'html', 'md', 'pdf', 'docx', 'odt', 'pptx']);
     return textTypes.has(from) || textTypes.has(to);
   });
 
   const dataConversions = allConversions.filter((conv) => {
     const from = conv.fromType.toLowerCase();
     const to = conv.toType.toLowerCase();
-    const dataTypes = new Set(['csv', 'json', 'xlsx', 'xls']);
+    const dataTypes = new Set(['csv', 'json', 'xlsx', 'xls', 'ods', 'xml', 'yaml']);
     return dataTypes.has(from) || dataTypes.has(to);
   });
 
@@ -1261,10 +1280,11 @@ function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const handleFileSelect = async (event) => {
-    const file = event.target.files[0];
+  const loadConversionFile = async (file, isSample = false) => {
     if (file) {
       setSelectedFile(file);
+      setIsSampleFile(isSample);
+      setSvgSize({ width: '', height: '' });
       setOutputPreview(null);
       setConvertedBlob(null);
       setEditedFileContent(null); // Clear any previous edits
@@ -1377,7 +1397,11 @@ function App() {
           setMessage(`Wrong file type. Expected Excel file but got .${fileExt}`);
           return;
         }
-      } else if (expectedType && !fileMime.includes(expectedType) && fileExt !== expectedType) {
+      } else if (!fileMime.includes(expectedType) && fileExt !== expectedType
+        && !(expectedType === 'yaml' && fileExt === 'yml')
+        && !(expectedType === 'heic' && fileExt === 'heif')
+        && !(expectedType === 'tiff' && fileExt === 'tif')
+        && !(expectedType === 'md' && fileExt === 'markdown')) {
         setMessage(`Wrong file type. Expected ${expectedType.toUpperCase()} file but got .${fileExt}`);
         return;
       }
@@ -1411,17 +1435,23 @@ function App() {
       const supportsTargetSize = conversionInfo?.hasTargetSize === true;
 
       // Call converter with or without quality
-      const result = supportsQuality
-        ? await converter(fileToConvert, quality)
-        : supportsTargetSize
-          ? await converter(fileToConvert, targetSizeKB)
-          : await converter(fileToConvert);
+      let options;
+      if (supportsQuality) options = quality;
+      if (supportsTargetSize) options = targetSizeKB;
+      if (selectedConversion === 'svg-png') {
+        options = Object.fromEntries(Object.entries(svgSize).filter(([, value]) => value !== '').map(([side, value]) => {
+          const pixels = Number(value);
+          if (!Number.isInteger(pixels) || pixels < 1 || pixels > 16384) throw new Error('Enter a whole number from 1 to 16,384 for each side.');
+          return [side, pixels];
+        }));
+      }
+      const result = await converter(fileToConvert, options);
 
       // Store the converted blob
       setConvertedBlob(result);
 
       // Generate output preview (now async for Excel support)
-      const preview = await generateOutputPreview(result.content, result.outputType);
+      const preview = await generateOutputPreview(result.content, result.previewType || result.outputType);
       setOutputPreview(preview);
 
       setMessage('Conversion successful! Preview and download below.');
@@ -1563,7 +1593,8 @@ function App() {
   };
 
   const selectedConversionInfo = conversionMap[selectedConversion] || imageConversionMap[selectedConversion];
-  const textPasteFormats = ['html', 'json', 'csv', 'md', 'txt'];
+  const preservesWorkbook = ['xlsx-csv-zip', 'xlsx-ods', 'ods-xlsx'].includes(selectedConversion);
+  const textPasteFormats = ['html', 'json', 'csv', 'md', 'txt', 'yaml', 'xml'];
   const supportsTextPaste = textPasteFormats.includes(selectedConversionInfo?.fromType);
   const pasteFormatLabel = selectedConversionInfo?.fromType?.toUpperCase() || 'Text';
   const handleReset = () => {
@@ -1598,27 +1629,19 @@ function App() {
       'md': '.md,.markdown',
       'csv': '.csv',
       'json': '.json',
+      'yaml': '.yaml,.yml',
       'xlsx': '.xlsx,.xls',
       'xls': '.xlsx,.xls',
       'png': '.png',
       'jpeg': '.jpeg,.jpg',
       'jpg': '.jpeg,.jpg',
       'webp': '.webp',
+      'heic': '.heic,.heif',
+      'tiff': '.tiff,.tif',
       'gif': '.gif'
     };
     if (ext === 'image') return 'image/*';
     return acceptMap[ext] || `.${ext}`;
-  };
-
-  const handleDownloadSample = () => {
-    if (!selectedConversion) return;
-    const conversion = conversionMap[selectedConversion] || imageConversionMap[selectedConversion];
-    const fileType = conversion?.fromType;
-    const generator = getSampleGenerator(fileType);
-    if (generator) {
-      generator();
-      setMessage(' Sample file downloaded! You can now upload it to test the conversion.');
-    }
   };
 
   const getSelectedToolMeta = () => {
@@ -1633,7 +1656,7 @@ function App() {
       };
     }
 
-    const img = imageConversionMap[selectedConversion];
+    const img = selectedConversion === imagesToPdfTool.key ? imagesToPdfTool : imageConversionMap[selectedConversion];
     if (img) {
       return {
         label: img.label,
@@ -2635,6 +2658,8 @@ function App() {
               <PerpetualCalendar />
             ) : selectedConversion === 'angle-meter' ? (
               <AngleMeter />
+            ) : selectedConversion === 'morse-code' ? (
+              <MorseCodeTools />
             ) : selectedConversion === 'probability-calculator' ? (
               /* Probability Calculator */
               <ProbabilityCalculator />
@@ -2831,6 +2856,8 @@ function App() {
               <CartographyCalculator />
             ) : selectedConversion === 'oceanography' ? (
               <OceanographyCalculator />
+            ) : selectedConversion === imagesToPdfTool.key ? (
+              <ImagesToPdf />
             ) : selectedConversion === 'photo-editor' ? (
               <PhotoEditor />
             ) : selectedConversion === 'document-scanner' ? (
@@ -3051,6 +3078,7 @@ function App() {
                         <div className="upload-text">
                           Click to browse or drag and drop your file here
                         </div>
+                        {selectedConversionInfo?.description && <p>{selectedConversionInfo.description}</p>}
                       </div>
 
                       <div className="upload-actions">
@@ -3085,27 +3113,16 @@ function App() {
                             Paste {pasteFormatLabel}
                           </button>
                         )}
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleDownloadSample();
-                          }}
-                          className="upload-button-secondary"
-                        >
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '6px' }}>
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" y1="15" x2="12" y2="3"></line>
-                          </svg>
-                          Sample
-                        </button>
+                        {hasSampleFile(selectedConversionInfo?.fromType) && (
+                          <SampleFilesButton key={selectedConversion} className="upload-button-secondary"
+                            formats={[selectedConversionInfo.fromType]} onLoad={([file]) => loadConversionFile(file, true)} />
+                        )}
                       </div>
                     </label>
                     <input
                       id="fileInput"
                       type="file"
-                      onChange={handleFileSelect}
+                      onChange={(event) => loadConversionFile(event.target.files[0])}
                       className="file-input"
                       accept={getAcceptedFileTypes()}
                     />
@@ -3170,7 +3187,11 @@ function App() {
                         <span className="file-size-compact">({(selectedFile.size / 1024).toFixed(1)} KB)</span>
                       </div>
                       <div className="file-actions-compact">
-                        {['text', 'json', 'html', 'markdown', 'csv', 'excel'].includes(inputPreview?.type) && (
+                        {isSampleFile && (
+                          <button type="button" className="view-button-compact"
+                            onClick={() => downloadFile(selectedFile, selectedFile.name)}>Download sample</button>
+                        )}
+                        {!preservesWorkbook && ['text', 'json', 'html', 'markdown', 'csv', 'excel'].includes(inputPreview?.type) && (
                           <EnhancedEditor
                             preview={inputPreview}
                             label={selectedFile.name}
@@ -3205,6 +3226,19 @@ function App() {
 
                     {/* Quality Controls if applicable */}
                     {renderQualityControlBlock()}
+                    {selectedConversion === 'svg-png' && (
+                      <fieldset className="quality-control-panel">
+                        <legend>PNG size in pixels</legend>
+                        <p>Leave both fields blank to use the SVG size, or enter one side to keep its proportions.</p>
+                        {['width', 'height'].map((side) => (
+                          <label key={side}>
+                            {side === 'width' ? 'Width ' : 'Height '}
+                            <input type="number" min="1" max="16384" step="1" value={svgSize[side]}
+                              onChange={(event) => setSvgSize({ ...svgSize, [side]: event.target.value })} />
+                          </label>
+                        ))}
+                      </fieldset>
+                    )}
 
                     {/* Convert & Download Buttons */}
                     {selectedFile && selectedConversion && (
@@ -3253,10 +3287,14 @@ function App() {
                       </div>
                     )}
 
+                    {(/^(Error:|Wrong file type\.)/).test(message) && (
+                      <p className="message error" role="alert">{message}</p>
+                    )}
+
                     {/* Full-Width Output Preview */}
                     {outputPreview && (
                       <div className="output-preview-full">
-                        <FilePreview preview={outputPreview} label="Output Preview" />
+                        <FilePreview preview={outputPreview} label={convertedBlob?.previewTitle || 'Output Preview'} />
                       </div>
                     )}
                   </>
@@ -3317,7 +3355,7 @@ function App() {
           <div className="image-modal-overlay" onClick={() => setHtmlPreviewModal(false)}>
             <div className="image-modal" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '900px', width: '90vw', maxHeight: '85vh' }}>
               <div className="image-modal-header">
-                <h3 className="image-modal-title">HTML Preview</h3>
+                <h3 className="image-modal-title">{pasteFormatLabel} Preview</h3>
                 <button onClick={() => setHtmlPreviewModal(false)} className="image-modal-close">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -3326,19 +3364,23 @@ function App() {
                 </button>
               </div>
               <div style={{ flex: 1, padding: '16px', overflow: 'hidden', display: 'flex', flexDirection: 'column', minHeight: '400px' }}>
-                <iframe
-                  srcDoc={htmlInput}
-                  sandbox="allow-same-origin"
-                  style={{
-                    width: '100%',
-                    flex: 1,
-                    minHeight: '400px',
-                    border: '1px solid #e5e7eb',
-                    borderRadius: '8px',
-                    background: '#fff'
-                  }}
-                  title="HTML Preview"
-                />
+                {selectedConversionInfo?.fromType === 'html' ? (
+                  <iframe
+                    srcDoc={htmlInput}
+                    sandbox="allow-same-origin"
+                    style={{
+                      width: '100%',
+                      flex: 1,
+                      minHeight: '400px',
+                      border: '1px solid #e5e7eb',
+                      borderRadius: '8px',
+                      background: '#fff'
+                    }}
+                    title="HTML Preview"
+                  />
+                ) : (
+                  <pre style={{ flex: 1, margin: 0, overflow: 'auto', whiteSpace: 'pre-wrap' }}>{htmlInput}</pre>
+                )}
               </div>
               <div style={{
                 padding: '12px 20px',
@@ -3368,12 +3410,15 @@ function App() {
                       json: 'application/json',
                       csv: 'text/csv',
                       md: 'text/markdown',
+                      yaml: 'application/yaml',
+                      xml: 'application/xml',
                       txt: 'text/plain'
                     };
                     const mimeType = mimeTypes[fromType] || 'text/plain';
                     const blob = new Blob([htmlInput], { type: mimeType });
                     const file = new File([blob], `pasted.${fromType}`, { type: mimeType });
                     setSelectedFile(file);
+                    setIsSampleFile(false);
                     const preview = await generatePreview(file, fromType);
                     if (selectedConversion === 'html-txt' || fromType === 'txt') {
                       setInputPreview({

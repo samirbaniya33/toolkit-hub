@@ -1,3 +1,5 @@
+import { extraDocumentConversionMap } from './extraDocumentConversionMap';
+import { pdfImageConversionMap } from './pdfImageConversions';
 import {
   txtToPdf,
   htmlToPdf,
@@ -18,6 +20,8 @@ import {
 } from './converters';
 
 export const conversionMap = {
+  ...extraDocumentConversionMap,
+  ...pdfImageConversionMap,
   // TXT conversions
   'txt-pdf': { label: 'TXT to PDF', handler: txtToPdf, fromType: 'txt', toType: 'pdf' },
 
@@ -58,7 +62,7 @@ export const getFileExtension = (filename) => {
 // Get available conversions for a file type
 export const getAvailableConversions = (fileExtension) => {
   return Object.entries(conversionMap)
-    .filter(([key, value]) => value.fromType === fileExtension)
+    .filter(([, value]) => value.fromType === fileExtension)
     .map(([key, value]) => ({ key, ...value }));
 };
 
